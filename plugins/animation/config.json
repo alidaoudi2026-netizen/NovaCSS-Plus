@@ -1,0 +1,43 @@
+{
+  "name": "animation",
+  "version": "1.0.0",
+  "description": "Advanced animation system with keyframes and effects",
+  "enabled": true,
+  "dependencies": ["base"],
+  "selectors": [
+    ".nv-animate",
+    ".nv-animate-bounce",
+    ".nv-animate-pulse",
+    ".nv-animate-spin",
+    ".nv-animate-ping",
+    ".nv-animate-fade",
+    ".nv-animate-slide",
+    ".nv-animate-zoom",
+    ".nv-animate-shake",
+    ".nv-animate-wobble",
+    ".nv-animate-flash",
+    ".nv-animate-rubber-band"
+  ],
+  "features": {
+    "keyframes": true,
+    "transitions": true,
+    "transforms": true,
+    "timing": true,
+    "delays": true,
+    "iterations": true,
+    "directions": true,
+    "fillModes": true,
+    "playStates": true,
+    "responsive": true
+  },
+  "config": {
+    "defaultDuration": "0.3s",
+    "defaultTiming": "ease",
+    "defaultDelay": "0s",
+    "defaultIterations": "1",
+    "defaultDirection": "normal",
+    "defaultFillMode": "both",
+    "defaultPlayState": "running"
+  }
+}
+

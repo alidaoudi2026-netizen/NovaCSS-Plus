@@ -1,0 +1,371 @@
+/*!
+ * NovaCSS Icon System
+ * Comprehensive SVG icon library with custom CSS classes
+ */
+
+/* Icon Base Styles */
+.nv-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0;
+  vertical-align: middle;
+}
+
+/* Icon Sizes */
+.nv-icon-xs {
+  width: 0.75rem;
+  height: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.nv-icon-sm {
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+}
+
+.nv-icon-md {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.nv-icon-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.nv-icon-xl {
+  width: 2rem;
+  height: 2rem;
+  font-size: 2rem;
+}
+
+.nv-icon-2xl {
+  width: 3rem;
+  height: 3rem;
+  font-size: 3rem;
+}
+
+/* Icon Colors */
+.nv-icon-primary {
+  color: var(--nv-color-primary);
+}
+
+.nv-icon-secondary {
+  color: var(--nv-color-secondary);
+}
+
+.nv-icon-success {
+  color: var(--nv-color-success);
+}
+
+.nv-icon-warning {
+  color: var(--nv-color-warning);
+}
+
+.nv-icon-danger {
+  color: var(--nv-color-danger);
+}
+
+.nv-icon-info {
+  color: var(--nv-color-info);
+}
+
+/* Icon Animations */
+.nv-icon-spin {
+  animation: nv-icon-spin 1s linear infinite;
+}
+
+.nv-icon-pulse {
+  animation: nv-icon-pulse 2s ease-in-out infinite;
+}
+
+.nv-icon-bounce {
+  animation: nv-icon-bounce 1s ease-in-out infinite;
+}
+
+.nv-icon-rotate {
+  transition: transform 0.3s ease;
+}
+
+.nv-icon-rotate:hover {
+  transform: rotate(180deg);
+}
+
+.nv-icon-scale {
+  transition: transform 0.3s ease;
+}
+
+.nv-icon-scale:hover {
+  transform: scale(1.2);
+}
+
+/* Icon Buttons */
+.nv-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--nv-radius-full);
+  background: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  color: var(--nv-color-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nv-icon-button:hover {
+  background: var(--nv-color-primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.nv-icon-button-sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.nv-icon-button-lg {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Icon Symbols */
+.nv-icon-symbol {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.5em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.nv-icon-symbol-emoji {
+  font-style: normal;
+  font-variant: normal;
+  font-weight: normal;
+  font-family: emoji;
+}
+
+/* Icon Containers */
+.nv-icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-color-surface);
+  padding: 1rem;
+  border: 1px solid var(--nv-color-border);
+}
+
+.nv-icon-container-primary {
+  background: var(--nv-color-primary);
+  color: white;
+  border-color: var(--nv-color-primary);
+}
+
+.nv-icon-container-secondary {
+  background: var(--nv-color-secondary);
+  color: white;
+  border-color: var(--nv-color-secondary);
+}
+
+.nv-icon-container-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nv-icon-container-neu {
+  background: var(--nv-color-surface);
+  box-shadow: 
+    4px 4px 8px rgba(0, 0, 0, 0.1),
+    -4px -4px 8px rgba(255, 255, 255, 0.8);
+  border: none;
+}
+
+/* Icon Badge */
+.nv-icon-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nv-icon-badge::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--nv-radius-full);
+  background: var(--nv-color-danger);
+  border: 2px solid var(--nv-color-background);
+}
+
+.nv-icon-badge-text {
+  content: attr(data-count);
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  border-radius: var(--nv-radius-full);
+  background: var(--nv-color-danger);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  border: 2px solid var(--nv-color-background);
+}
+
+/* Icon List */
+.nv-icon-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nv-icon-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--nv-radius-md);
+  transition: all 0.2s ease;
+}
+
+.nv-icon-list-item:hover {
+  background: var(--nv-color-surface);
+}
+
+.nv-icon-list-item .nv-icon {
+  flex-shrink: 0;
+}
+
+/* Spinner Icon */
+.nv-icon-spinner {
+  animation: nv-icon-spin 1s linear infinite;
+}
+
+/* Loading Icon */
+.nv-icon-loading {
+  animation: nv-icon-pulse 1.5s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+/* Success Icon */
+.nv-icon-success {
+  color: var(--nv-color-success);
+  animation: nv-icon-scale-in 0.3s ease;
+}
+
+/* Error Icon */
+.nv-icon-error {
+  color: var(--nv-color-danger);
+  animation: nv-icon-shake 0.5s ease;
+}
+
+/* Warning Icon */
+.nv-icon-warning {
+  color: var(--nv-color-warning);
+  animation: nv-icon-pulse 2s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes nv-icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nv-icon-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes nv-icon-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nv-icon-scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nv-icon-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Dark Mode Adjustments */
+[data-theme="dark"] .nv-icon-container {
+  background: var(--nv-color-surface);
+  border-color: var(--nv-color-border);
+}
+
+[data-theme="dark"] .nv-icon-container-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .nv-icon-container-neu {
+  box-shadow: 
+    4px 4px 8px rgba(0, 0, 0, 0.3),
+    -4px -4px 8px rgba(255, 255, 255, 0.05);
+}
+
+/* RTL Support */
+[dir="rtl"] .nv-icon {
+  transform: scaleX(-1);
+}
+
+/* Accessibility */
+.nv-icon[aria-hidden="true"] {
+  display: inline-block;
+}
+
+/* Print Styles */
+@media print {
+  .nv-icon {
+    color: black !important;
+  }
+}
+

@@ -1,0 +1,649 @@
+/*!
+ * NovaCSS Material Theme
+ * Google Material Design 3 inspired theme
+ */
+
+[data-theme="material"] {
+  /* Color System */
+  --nv-color-primary: #6750a4;
+  --nv-color-primary-hover: #5a4290;
+  --nv-color-primary-light: #7c6bb8;
+  --nv-color-primary-dark: #4a3a7c;
+  
+  --nv-color-secondary: #03dac6;
+  --nv-color-secondary-hover: #02c4b0;
+  --nv-color-secondary-light: #33e0d0;
+  --nv-color-secondary-dark: #02b09c;
+  
+  --nv-color-success: #4caf50;
+  --nv-color-success-hover: #45a049;
+  --nv-color-warning: #ff9800;
+  --nv-color-warning-hover: #f57c00;
+  --nv-color-danger: #f44336;
+  --nv-color-danger-hover: #e53935;
+  --nv-color-info: #2196f3;
+  --nv-color-info-hover: #1976d2;
+  
+  --nv-color-background: #ffffff;
+  --nv-color-surface: #f3f3f3;
+  --nv-color-surface-hover: #e8e8e8;
+  --nv-color-text: #1c1b1f;
+  --nv-color-text-muted: #49454f;
+  --nv-color-text-light: #79747e;
+  --nv-color-border: #e7e0ec;
+  --nv-color-border-light: #f3f0f4;
+  
+  /* Shadows */
+  --nv-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  --nv-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --nv-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+  --nv-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
+  --nv-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+  --nv-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --nv-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --nv-shadow-none: 0 0 #0000;
+  
+  /* Gradients */
+  --nv-gradient-primary: linear-gradient(135deg, #6750a4 0%, #03dac6 100%);
+  --nv-gradient-secondary: linear-gradient(135deg, #03dac6 0%, #4caf50 100%);
+  --nv-gradient-sunset: linear-gradient(135deg, #ff9800 0%, #f44336 100%);
+  --nv-gradient-ocean: linear-gradient(135deg, #2196f3 0%, #6750a4 100%);
+  
+  /* Theme-specific styles */
+  color-scheme: light;
+}
+
+[data-theme="material"] body {
+  background-color: var(--nv-color-background);
+  color: var(--nv-color-text);
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+[data-theme="material"] .card {
+  background-color: var(--nv-color-background);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-lg);
+  box-shadow: var(--nv-shadow-sm);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="material"] .card:hover {
+  box-shadow: var(--nv-shadow-md);
+  transform: translateY(-2px);
+}
+
+[data-theme="material"] .modal-content {
+  background-color: var(--nv-color-background);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-lg);
+  box-shadow: var(--nv-shadow-2xl);
+}
+
+[data-theme="material"] .alert {
+  background-color: var(--nv-color-background);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+}
+
+[data-theme="material"] .form-input,
+[data-theme="material"] .form-textarea,
+[data-theme="material"] .form-select {
+  background-color: var(--nv-color-background);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-color-text);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="material"] .form-input:focus,
+[data-theme="material"] .form-textarea:focus,
+[data-theme="material"] .form-select:focus {
+  border-color: var(--nv-color-primary);
+  box-shadow: 0 0 0 3px rgba(103, 80, 164, 0.1);
+}
+
+[data-theme="material"] .btn {
+  background-color: var(--nv-color-primary);
+  border: none;
+  border-radius: var(--nv-radius-md);
+  color: #ffffff;
+  font-weight: var(--nv-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--nv-transition-base);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="material"] .btn:hover {
+  background-color: var(--nv-color-primary-hover);
+  box-shadow: var(--nv-shadow-md);
+  transform: translateY(-1px);
+}
+
+[data-theme="material"] .btn:active {
+  transform: translateY(0);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="material"] .btn-secondary {
+  background-color: var(--nv-color-secondary);
+}
+
+[data-theme="material"] .btn-secondary:hover {
+  background-color: var(--nv-color-secondary-hover);
+}
+
+[data-theme="material"] .btn-outline-primary {
+  background-color: transparent;
+  border: 1px solid var(--nv-color-primary);
+  color: var(--nv-color-primary);
+}
+
+[data-theme="material"] .btn-outline-primary:hover {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+}
+
+[data-theme="material"] .badge {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+  border-radius: var(--nv-radius-base);
+  font-weight: var(--nv-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Material theme specific components */
+[data-theme="material"] .material-card {
+  background-color: var(--nv-color-background);
+  border-radius: var(--nv-radius-lg);
+  box-shadow: var(--nv-shadow-sm);
+  transition: all var(--nv-transition-base);
+  overflow: hidden;
+}
+
+[data-theme="material"] .material-card:hover {
+  box-shadow: var(--nv-shadow-md);
+  transform: translateY(-2px);
+}
+
+[data-theme="material"] .material-card-header {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+  padding: var(--nv-spacing-lg);
+  margin: 0;
+}
+
+[data-theme="material"] .material-card-body {
+  padding: var(--nv-spacing-lg);
+}
+
+[data-theme="material"] .material-card-actions {
+  padding: var(--nv-spacing-md) var(--nv-spacing-lg);
+  background-color: var(--nv-color-surface);
+  border-top: 1px solid var(--nv-color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--nv-spacing-sm);
+}
+
+[data-theme="material"] .material-button {
+  background-color: var(--nv-color-primary);
+  border: none;
+  border-radius: var(--nv-radius-md);
+  color: #ffffff;
+  font-weight: var(--nv-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--nv-spacing-sm) var(--nv-spacing-lg);
+  transition: all var(--nv-transition-base);
+  box-shadow: var(--nv-shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="material"] .material-button:hover {
+  background-color: var(--nv-color-primary-hover);
+  box-shadow: var(--nv-shadow-md);
+  transform: translateY(-1px);
+}
+
+[data-theme="material"] .material-button:active {
+  transform: translateY(0);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="material"] .material-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+[data-theme="material"] .material-button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+[data-theme="material"] .material-fab {
+  position: fixed;
+  bottom: var(--nv-spacing-lg);
+  right: var(--nv-spacing-lg);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--nv-color-primary);
+  border: none;
+  color: #ffffff;
+  font-size: var(--nv-font-size-xl);
+  box-shadow: var(--nv-shadow-lg);
+  transition: all var(--nv-transition-base);
+  z-index: var(--nv-z-fixed);
+}
+
+[data-theme="material"] .material-fab:hover {
+  background-color: var(--nv-color-primary-hover);
+  box-shadow: var(--nv-shadow-xl);
+  transform: scale(1.1);
+}
+
+[data-theme="material"] .material-fab:active {
+  transform: scale(0.95);
+}
+
+[data-theme="material"] .material-textfield {
+  position: relative;
+  margin-bottom: var(--nv-spacing-lg);
+}
+
+[data-theme="material"] .material-textfield input {
+  width: 100%;
+  padding: var(--nv-spacing-md) var(--nv-spacing-sm);
+  border: none;
+  border-bottom: 2px solid var(--nv-color-border);
+  background-color: transparent;
+  color: var(--nv-color-text);
+  font-size: var(--nv-font-size-base);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="material"] .material-textfield input:focus {
+  outline: none;
+  border-bottom-color: var(--nv-color-primary);
+}
+
+[data-theme="material"] .material-textfield label {
+  position: absolute;
+  top: var(--nv-spacing-md);
+  left: var(--nv-spacing-sm);
+  color: var(--nv-color-text-muted);
+  font-size: var(--nv-font-size-base);
+  transition: all var(--nv-transition-base);
+  pointer-events: none;
+}
+
+[data-theme="material"] .material-textfield input:focus + label,
+[data-theme="material"] .material-textfield input:not(:placeholder-shown) + label {
+  top: -var(--nv-spacing-sm);
+  left: 0;
+  font-size: var(--nv-font-size-sm);
+  color: var(--nv-color-primary);
+}
+
+[data-theme="material"] .material-textfield .material-textfield-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--nv-color-primary);
+  transition: width var(--nv-transition-base);
+}
+
+[data-theme="material"] .material-textfield input:focus ~ .material-textfield-line {
+  width: 100%;
+}
+
+[data-theme="material"] .material-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--nv-spacing-xs) var(--nv-spacing-sm);
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-full);
+  font-size: var(--nv-font-size-sm);
+  color: var(--nv-color-text);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="material"] .material-chip:hover {
+  background-color: var(--nv-color-surface-hover);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="material"] .material-chip-selected {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+  border-color: var(--nv-color-primary);
+}
+
+[data-theme="material"] .material-chip-selected:hover {
+  background-color: var(--nv-color-primary-hover);
+}
+
+[data-theme="material"] .material-chip-close {
+  margin-left: var(--nv-spacing-xs);
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--nv-font-size-sm);
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--nv-transition-fast);
+}
+
+[data-theme="material"] .material-chip-close:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="material"] .material-chip-selected .material-chip-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="material"] .material-progress {
+  width: 100%;
+  height: 4px;
+  background-color: var(--nv-color-surface);
+  border-radius: var(--nv-radius-sm);
+  overflow: hidden;
+}
+
+[data-theme="material"] .material-progress-bar {
+  height: 100%;
+  background-color: var(--nv-color-primary);
+  border-radius: var(--nv-radius-sm);
+  transition: width var(--nv-transition-base);
+}
+
+[data-theme="material"] .material-progress-bar-indeterminate {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--nv-color-primary),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: material-progress-indeterminate 2s linear infinite;
+}
+
+@keyframes material-progress-indeterminate {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+[data-theme="material"] .material-snackbar {
+  position: fixed;
+  bottom: var(--nv-spacing-lg);
+  left: var(--nv-spacing-lg);
+  right: var(--nv-spacing-lg);
+  background-color: var(--nv-color-text);
+  color: #ffffff;
+  padding: var(--nv-spacing-md) var(--nv-spacing-lg);
+  border-radius: var(--nv-radius-md);
+  box-shadow: var(--nv-shadow-lg);
+  z-index: var(--nv-z-toast);
+  transform: translateY(100px);
+  transition: transform var(--nv-transition-base);
+}
+
+[data-theme="material"] .material-snackbar.show {
+  transform: translateY(0);
+}
+
+[data-theme="material"] .material-snackbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-spacing-md);
+}
+
+[data-theme="material"] .material-snackbar-action {
+  background: none;
+  border: none;
+  color: var(--nv-color-primary-light);
+  font-weight: var(--nv-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  padding: var(--nv-spacing-xs) var(--nv-spacing-sm);
+  border-radius: var(--nv-radius-sm);
+  transition: background-color var(--nv-transition-fast);
+}
+
+[data-theme="material"] .material-snackbar-action:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="material"] .material-snackbar-close {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: var(--nv-spacing-xs);
+  border-radius: 50%;
+  transition: background-color var(--nv-transition-fast);
+}
+
+[data-theme="material"] .material-snackbar-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Material theme animations */
+[data-theme="material"] .animate-glow {
+  animation: glow-material 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-material {
+  from {
+    box-shadow: 0 0 20px rgba(103, 80, 164, 0.3);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(103, 80, 164, 0.5);
+  }
+}
+
+[data-theme="material"] .animate-elevation {
+  animation: elevation-material 0.3s ease-out;
+}
+
+@keyframes elevation-material {
+  0% {
+    box-shadow: var(--nv-shadow-sm);
+    transform: translateY(0);
+  }
+  100% {
+    box-shadow: var(--nv-shadow-lg);
+    transform: translateY(-4px);
+  }
+}
+
+/* Material theme scrollbars */
+[data-theme="material"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="material"] ::-webkit-scrollbar-track {
+  background: var(--nv-color-surface);
+}
+
+[data-theme="material"] ::-webkit-scrollbar-thumb {
+  background: var(--nv-color-border);
+  border-radius: var(--nv-radius-sm);
+}
+
+[data-theme="material"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--nv-color-text-muted);
+}
+
+/* Material theme focus styles */
+[data-theme="material"] :focus-visible {
+  outline: 2px solid var(--nv-color-primary);
+  outline-offset: 2px;
+}
+
+/* Material theme selection */
+[data-theme="material"] ::selection {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+}
+
+/* Material theme code blocks */
+[data-theme="material"] code {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-danger);
+  border-radius: var(--nv-radius-sm);
+}
+
+[data-theme="material"] pre {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+}
+
+[data-theme="material"] pre code {
+  background: none;
+  color: var(--nv-color-text);
+}
+
+/* Material theme blockquotes */
+[data-theme="material"] blockquote {
+  border-left: 4px solid var(--nv-color-primary);
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+  border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
+}
+
+/* Material theme tables */
+[data-theme="material"] table {
+  border-collapse: collapse;
+  border-radius: var(--nv-radius-md);
+  overflow: hidden;
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="material"] th,
+[data-theme="material"] td {
+  border-bottom: 1px solid var(--nv-color-border);
+  padding: var(--nv-spacing-md);
+}
+
+[data-theme="material"] th {
+  background-color: var(--nv-color-surface);
+  font-weight: var(--nv-font-weight-semibold);
+  color: var(--nv-color-text);
+}
+
+[data-theme="material"] tr:hover {
+  background-color: var(--nv-color-surface);
+}
+
+/* Material theme forms */
+[data-theme="material"] .form-input:disabled,
+[data-theme="material"] .form-textarea:disabled,
+[data-theme="material"] .form-select:disabled {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+  cursor: not-allowed;
+}
+
+[data-theme="material"] .form-input.error,
+[data-theme="material"] .form-textarea.error,
+[data-theme="material"] .form-select.error {
+  border-color: var(--nv-color-danger);
+}
+
+[data-theme="material"] .form-input.error:focus,
+[data-theme="material"] .form-textarea.error:focus,
+[data-theme="material"] .form-select.error:focus {
+  border-color: var(--nv-color-danger);
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
+}
+
+[data-theme="material"] .form-input.success,
+[data-theme="material"] .form-textarea.success,
+[data-theme="material"] .form-select.success {
+  border-color: var(--nv-color-success);
+}
+
+[data-theme="material"] .form-input.success:focus,
+[data-theme="material"] .form-textarea.success:focus,
+[data-theme="material"] .form-select.success:focus {
+  border-color: var(--nv-color-success);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* Material theme loading states */
+[data-theme="material"] .loading {
+  background: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 25%,
+    var(--nv-color-border-light) 50%,
+    var(--nv-color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-material 1.5s infinite;
+}
+
+@keyframes loading-material {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Material theme transitions */
+[data-theme="material"] * {
+  transition: 
+    background-color var(--nv-transition-base),
+    border-color var(--nv-transition-base),
+    color var(--nv-transition-base),
+    box-shadow var(--nv-transition-base),
+    transform var(--nv-transition-base);
+}
+
+/* Material theme print styles */
+@media print {
+  [data-theme="material"] {
+    --nv-color-background: #ffffff;
+    --nv-color-text: #000000;
+    --nv-color-border: #000000;
+  }
+  
+  [data-theme="material"] .card,
+  [data-theme="material"] .modal-content,
+  [data-theme="material"] .alert {
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+

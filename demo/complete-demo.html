@@ -1,0 +1,672 @@
+/*!
+ * NovaCSS Complete Demo
+ * Showcasing all components, utilities, and features
+ */
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCSS - Complete Component Demo</title>
+    <link rel="stylesheet" href="../build/nova.css">
+    <link rel="stylesheet" href="../core/advanced.css">
+    <link rel="stylesheet" href="../core/ai-system.css">
+    <link rel="stylesheet" href="../core/performance.css">
+    <link rel="stylesheet" href="../core/borders.css">
+    <link rel="stylesheet" href="../components/icons.css">
+    <link rel="stylesheet" href="../components/tables.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nv-color-primary-rgb: 59, 130, 246;
+            --nv-color-secondary-rgb: 34, 197, 94;
+            --nv-color-success-rgb: 34, 197, 94;
+            --nv-color-warning-rgb: 251, 191, 36;
+            --nv-color-danger-rgb: 239, 68, 68;
+            --nv-color-info-rgb: 59, 130, 246;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: var(--nv-color-background);
+            color: var(--nv-color-text);
+        }
+        
+        .demo-header {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(34, 197, 94, 0.1) 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 2px solid var(--nv-color-border);
+        }
+        
+        .demo-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, 
+                var(--nv-color-primary) 0%, 
+                var(--nv-color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 1rem;
+        }
+        
+        .demo-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .demo-section {
+            padding: 4rem 0;
+            border-bottom: 2px solid var(--nv-color-border);
+        }
+        
+        .demo-section:nth-child(even) {
+            background: var(--nv-color-surface);
+        }
+        
+        .demo-section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--nv-color-text);
+        }
+        
+        .demo-section-subtitle {
+            text-align: center;
+            color: var(--nv-color-text-muted);
+            margin-bottom: 3rem;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .component-box {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-lg);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .component-box:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--nv-shadow-xl);
+            border-color: var(--nv-color-primary);
+        }
+        
+        .component-box h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--nv-color-text);
+            border-bottom: 2px solid var(--nv-color-primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .theme-switcher {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            background: var(--nv-color-surface);
+            padding: 1rem;
+            border-radius: var(--nv-radius-lg);
+            box-shadow: var(--nv-shadow-lg);
+            border: 1px solid var(--nv-color-border);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-md);
+            background: var(--nv-color-surface);
+            color: var(--nv-color-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--nv-shadow-md);
+        }
+        
+        .theme-btn.active {
+            background: var(--nv-color-primary);
+            color: white;
+            border-color: var(--nv-color-primary);
+        }
+        
+        .demo-footer {
+            background: var(--nv-color-surface);
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 2px solid var(--nv-color-border);
+        }
+        
+        .demo-footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .demo-footer-link {
+            color: var(--nv-color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .demo-footer-link:hover {
+            color: var(--nv-color-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .theme-switcher {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.5rem;
+            }
+            
+            .theme-btn {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.75rem;
+            }
+            
+            .demo-section {
+                padding: 2rem 0;
+            }
+            
+            .component-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('light')">☀️ Light</button>
+        <button class="theme-btn" onclick="setTheme('dark')">🌙 Dark</button>
+        <button class="theme-btn" onclick="setTheme('glass')">🔮 Glass</button>
+        <button class="theme-btn" onclick="setTheme('material')">📱 Material</button>
+        <button class="theme-btn" onclick="setTheme('neon')">⚡ Neon</button>
+        <button class="theme-btn" onclick="setTheme('ai-light')">🤖 AI</button>
+    </div>
+
+    <!-- Header -->
+    <header class="demo-header">
+        <div class="nv-container">
+            <h1>NovaCSS Component Demo</h1>
+            <p style="font-size: 1.25rem; color: var(--nv-color-text-muted);">Complete showcase of all components, utilities, and features</p>
+            <div class="demo-nav">
+                <a href="#typography" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Typography</a>
+                <a href="#buttons" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Buttons</a>
+                <a href="#forms" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Forms</a>
+                <a href="#cards" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Cards</a>
+                <a href="#tables" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Tables</a>
+                <a href="#icons" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Icons</a>
+                <a href="#borders" style="color: var(--nv-color-primary); text-decoration: none; padding: 0.5rem 1rem; background: var(--nv-color-surface); border-radius: var(--nv-radius-md); border: 1px solid var(--nv-color-border); transition: all 0.3s ease;">Borders</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Typography Section -->
+    <section class="demo-section" id="typography">
+        <div class="nv-container">
+            <h2 class="demo-section-title">📝 Typography & Text</h2>
+            <p class="demo-section-subtitle">Headings, text styles, and typography utilities</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Headings & Display</h3>
+                    <div class="nv-stack">
+                        <h1 style="font-size: 2.5rem; font-weight: 800; margin: 0;">Heading 1</h1>
+                        <h2 style="font-size: 2rem; font-weight: 700; margin: 0;">Heading 2</h2>
+                        <h3 style="font-size: 1.75rem; font-weight: 600; margin: 0;">Heading 3</h3>
+                        <h4 style="font-size: 1.5rem; font-weight: 600; margin: 0;">Heading 4</h4>
+                        <h5 style="font-size: 1.25rem; font-weight: 500; margin: 0;">Heading 5</h5>
+                        <h6 style="font-size: 1rem; font-weight: 500; margin: 0;">Heading 6</h6>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Text Styles</h3>
+                    <div class="nv-stack">
+                        <p class="nv-font-normal">Normal text - Default paragraph style</p>
+                        <p class="nv-font-bold">Bold text - Emphasized content</p>
+                        <p class="nv-font-semibold">Semibold text - Medium emphasis</p>
+                        <p class="nv-font-light">Light text - Subtle content</p>
+                        <p class="nv-text-muted">Muted text - Secondary information</p>
+                        <p class="nv-text-sm">Small text - 0.875rem</p>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Text Utilities</h3>
+                    <div class="nv-stack">
+                        <div class="nv-text-left">Left aligned text</div>
+                        <div class="nv-text-center">Center aligned text</div>
+                        <div class="nv-text-right">Right aligned text</div>
+                        <div class="nv-uppercase">Uppercase text</div>
+                        <div class="nv-lowercase">Lowercase text</div>
+                        <div class="nv-capitalize">capitalize text</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Gradient Text</h3>
+                    <div class="nv-stack">
+                        <h3 class="nv-text-gradient">Gradient Text Effect</h3>
+                        <p class="nv-text-glow">Glowing Text Effect</p>
+                        <p class="nv-text-shadow">Text Shadow Effect</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <section class="demo-section" id="buttons">
+        <div class="nv-container">
+            <h2 class="demo-section-title">🎯 Buttons</h2>
+            <p class="demo-section-subtitle">Button variants, sizes, and styles</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Button Variants</h3>
+                    <div class="nv-stack">
+                        <button class="nv-btn nv-btn-primary">Primary Button</button>
+                        <button class="nv-btn nv-btn-secondary">Secondary Button</button>
+                        <button class="nv-btn nv-btn-outline">Outline Button</button>
+                        <button class="nv-btn nv-btn-ghost">Ghost Button</button>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Advanced Buttons</h3>
+                    <div class="nv-stack">
+                        <button class="nv-btn nv-btn-gradient nv-micro-bounce">Gradient Button</button>
+                        <button class="nv-btn nv-btn-glass nv-micro-slide">Glass Button</button>
+                        <button class="nv-btn nv-btn-neu nv-micro-rotate">Neumorphic Button</button>
+                        <button class="nv-btn nv-btn-ai-primary nv-animate-ai-glow">AI Glow Button</button>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Button Sizes</h3>
+                    <div class="nv-stack">
+                        <button class="nv-btn nv-btn-primary nv-btn-sm">Small Button</button>
+                        <button class="nv-btn nv-btn-primary">Default Button</button>
+                        <button class="nv-btn nv-btn-primary nv-btn-lg">Large Button</button>
+                        <button class="nv-btn nv-btn-primary nv-btn-xl">Extra Large</button>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Button States</h3>
+                    <div class="nv-stack">
+                        <button class="nv-btn nv-btn-primary">Normal</button>
+                        <button class="nv-btn nv-btn-primary" disabled>Disabled</button>
+                        <button class="nv-btn nv-btn-primary nv-loading">Loading</button>
+                        <button class="nv-btn nv-btn-primary nv-btn-block">Block Button</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forms Section -->
+    <section class="demo-section" id="forms">
+        <div class="nv-container">
+            <h2 class="demo-section-title">📋 Forms & Inputs</h2>
+            <p class="demo-section-subtitle">Form controls and input styles</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Text Inputs</h3>
+                    <div class="nv-stack">
+                        <input type="text" class="nv-form-control" placeholder="Standard input">
+                        <input type="email" class="nv-form-control" placeholder="Email input">
+                        <input type="password" class="nv-form-control" placeholder="Password input">
+                        <textarea class="nv-form-control" rows="3" placeholder="Textarea"></textarea>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Advanced Form Controls</h3>
+                    <div class="nv-stack">
+                        <div class="nv-input-floating">
+                            <input type="text" placeholder=" " id="floating1">
+                            <label for="floating1">Floating Label</label>
+                        </div>
+                        <div class="nv-input-material">
+                            <input type="email" placeholder=" " id="material1">
+                            <label for="material1">Material Design</label>
+                        </div>
+                        <input type="text" class="nv-input-ai" placeholder="AI-Enhanced Input">
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Select & Checkboxes</h3>
+                    <div class="nv-stack">
+                        <select class="nv-form-control">
+                            <option>Select option</option>
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                            <option>Option 3</option>
+                        </select>
+                        <div class="nv-form-check">
+                            <input type="checkbox" id="check1">
+                            <label for="check1">Checkbox 1</label>
+                        </div>
+                        <div class="nv-form-check">
+                            <input type="radio" name="radio" id="radio1">
+                            <label for="radio1">Radio 1</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Form Validation</h3>
+                    <div class="nv-stack">
+                        <input type="text" class="nv-form-control nv-is-valid" value="Valid input">
+                        <input type="text" class="nv-form-control nv-is-invalid" value="Invalid input">
+                        <div class="nv-valid-feedback">Looks good!</div>
+                        <div class="nv-invalid-feedback">Please provide a valid input.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="demo-section" id="cards">
+        <div class="nv-container">
+            <h2 class="demo-section-title">🃏 Cards & Containers</h2>
+            <p class="demo-section-subtitle">Card components and containers</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Standard Cards</h3>
+                    <div class="nv-stack">
+                        <div class="nv-card">
+                            <div class="nv-card-header">Card Header</div>
+                            <div class="nv-card-body">This is the card body content. It can contain any HTML elements.</div>
+                            <div class="nv-card-footer">
+                                <button class="nv-btn nv-btn-primary nv-btn-sm">Action</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Advanced Cards</h3>
+                    <div class="nv-stack">
+                        <div class="nv-card-ai nv-hover-lift">
+                            <div class="nv-card-header">
+                                <h4>AI-Powered Card</h4>
+                            </div>
+                            <div class="nv-card-body">
+                                <p>Features intelligent styling and smooth animations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Glass Cards</h3>
+                    <div class="nv-card nv-glass nv-animate-scale-in">
+                        <div class="nv-card-body">
+                            <h4>Glass Card</h4>
+                            <p>Beautiful glassmorphism effect with backdrop blur</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Neumorphic Cards</h3>
+                    <div class="nv-card nv-neu">
+                        <div class="nv-card-body">
+                            <h4>Neumorphic Card</h4>
+                            <p>Soft, tactile design with subtle shadows</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tables Section -->
+    <section class="demo-section" id="tables">
+        <div class="nv-container">
+            <h2 class="demo-section-title">📊 Tables</h2>
+            <p class="demo-section-subtitle">Data tables with advanced features</p>
+            
+            <div class="component-box">
+                <h3>Responsive Table</h3>
+                <div class="nv-table-responsive">
+                    <table class="nv-table nv-table-striped nv-table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>john@example.com</td>
+                                <td><span class="nv-table-status-success">Active</span></td>
+                                <td>
+                                    <button class="nv-table-action-btn">Edit</button>
+                                    <button class="nv-table-action-btn nv-table-action-btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>jane@example.com</td>
+                                <td><span class="nv-table-status-warning">Pending</span></td>
+                                <td>
+                                    <button class="nv-table-action-btn">Edit</button>
+                                    <button class="nv-table-action-btn nv-table-action-btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Bob Johnson</td>
+                                <td>bob@example.com</td>
+                                <td><span class="nv-table-status-danger">Inactive</span></td>
+                                <td>
+                                    <button class="nv-table-action-btn">Edit</button>
+                                    <button class="nv-table-action-btn nv-table-action-btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Icons Section -->
+    <section class="demo-section" id="icons">
+        <div class="nv-container">
+            <h2 class="demo-section-title">🎨 Icons</h2>
+            <p class="demo-section-subtitle">Icon system with various styles and sizes</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Icon Sizes</h3>
+                    <div class="nv-stack">
+                        <div class="nv-icon nv-icon-xs nv-icon-primary">★</div>
+                        <div class="nv-icon nv-icon-sm nv-icon-primary">★</div>
+                        <div class="nv-icon nv-icon-md nv-icon-primary">★</div>
+                        <div class="nv-icon nv-icon-lg nv-icon-primary">★</div>
+                        <div class="nv-icon nv-icon-xl nv-icon-primary">★</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Icon Colors</h3>
+                    <div class="nv-stack">
+                        <div class="nv-icon nv-icon-primary">🔵</div>
+                        <div class="nv-icon nv-icon-success">🟢</div>
+                        <div class="nv-icon nv-icon-warning">🟡</div>
+                        <div class="nv-icon nv-icon-danger">🔴</div>
+                        <div class="nv-icon nv-icon-info">🔵</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Icon Buttons</h3>
+                    <div class="nv-stack">
+                        <button class="nv-icon-button nv-icon-button-sm">⭐</button>
+                        <button class="nv-icon-button">⭐</button>
+                        <button class="nv-icon-button nv-icon-button-lg">⭐</button>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Icon Animations</h3>
+                    <div class="nv-stack">
+                        <div class="nv-icon nv-icon-spin">⚙️</div>
+                        <div class="nv-icon nv-icon-pulse">💓</div>
+                        <div class="nv-icon nv-icon-bounce">🎈</div>
+                        <div class="nv-icon nv-icon-rotate">🔄</div>
+                        <div class="nv-icon nv-icon-scale">🔍</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Borders Section -->
+    <section class="demo-section" id="borders">
+        <div class="nv-container">
+            <h2 class="demo-section-title">🎨 Borders & Edges</h2>
+            <p class="demo-section-subtitle">Border styles and edge treatments</p>
+            
+            <div class="component-grid">
+                <div class="component-box">
+                    <h3>Border Widths</h3>
+                    <div class="nv-stack">
+                        <div class="nv-border-0 nv-p-4 nv-bg-surface">No border</div>
+                        <div class="nv-border nv-p-4 nv-bg-surface">1px border</div>
+                        <div class="nv-border-2 nv-p-4 nv-bg-surface">2px border</div>
+                        <div class="nv-border-4 nv-p-4 nv-bg-surface">4px border</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Border Colors</h3>
+                    <div class="nv-stack">
+                        <div class="nv-border-primary nv-border nv-p-4 nv-bg-surface">Primary border</div>
+                        <div class="nv-border-success nv-border nv-p-4 nv-bg-surface">Success border</div>
+                        <div class="nv-border-warning nv-border nv-p-4 nv-bg-surface">Warning border</div>
+                        <div class="nv-border-danger nv-border nv-p-4 nv-bg-surface">Danger border</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Border Radius</h3>
+                    <div class="nv-stack">
+                        <div class="nv-rounded-sm nv-bg-primary nv-p-4 nv-text-white">Small radius</div>
+                        <div class="nv-rounded nv-bg-primary nv-p-4 nv-text-white">Default radius</div>
+                        <div class="nv-rounded-lg nv-bg-primary nv-p-4 nv-text-white">Large radius</div>
+                        <div class="nv-rounded-full nv-bg-primary nv-p-4 nv-text-white">Full radius</div>
+                    </div>
+                </div>
+                
+                <div class="component-box">
+                    <h3>Advanced Borders</h3>
+                    <div class="nv-stack">
+                        <div class="nv-border-gradient nv-p-4 nv-bg-surface">Gradient border</div>
+                        <div class="nv-border-neon nv-p-4 nv-bg-surface">Neon border</div>
+                        <div class="nv-border-glow nv-p-4 nv-bg-surface">Glow border</div>
+                        <div class="nv-border-dashed-animated nv-p-4 nv-bg-surface">Animated border</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="demo-footer">
+        <div class="nv-container">
+            <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, var(--nv-color-primary), var(--nv-color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NovaCSS</h3>
+            <p style="color: var(--nv-color-text-muted); margin-bottom: 2rem;">The future of CSS frameworks</p>
+            <div class="demo-footer-links">
+                <a href="#" class="demo-footer-link">Documentation</a>
+                <a href="#" class="demo-footer-link">GitHub</a>
+                <a href="#" class="demo-footer-link">Examples</a>
+                <a href="#" class="demo-footer-link">Community</a>
+                <a href="#" class="demo-footer-link">CDN Hosting</a>
+                <a href="#" class="demo-footer-link">Flutter Guide</a>
+            </div>
+            <p style="color: var(--nv-color-text-muted); font-size: 0.875rem; margin-top: 2rem;">© 2024 NovaCSS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Management
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('nova-theme', themeName);
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('nova-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

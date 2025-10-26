@@ -1,0 +1,37 @@
+{
+  "name": "glass",
+  "version": "1.0.0",
+  "description": "Glassmorphism effects and components",
+  "enabled": true,
+  "dependencies": ["base"],
+  "selectors": [
+    ".nv-glass",
+    ".nv-glass-card",
+    ".nv-glass-button",
+    ".nv-glass-input",
+    ".nv-glass-modal",
+    ".nv-glass-navbar",
+    ".nv-glass-sidebar",
+    ".nv-glass-footer",
+    ".nv-glass-header",
+    ".nv-glass-panel"
+  ],
+  "features": {
+    "backdrop": true,
+    "blur": true,
+    "transparency": true,
+    "borders": true,
+    "shadows": true,
+    "gradients": true,
+    "animations": true,
+    "responsive": true
+  },
+  "config": {
+    "blurAmount": "10px",
+    "transparency": "0.1",
+    "borderOpacity": "0.2",
+    "shadowOpacity": "0.1",
+    "animationDuration": "0.3s"
+  }
+}
+

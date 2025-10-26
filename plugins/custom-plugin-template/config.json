@@ -1,0 +1,23 @@
+{
+  "name": "custom-plugin-template",
+  "version": "1.0.0",
+  "description": "Template for creating custom NovaCSS plugins",
+  "enabled": false,
+  "dependencies": ["base"],
+  "selectors": [
+    ".nv-custom",
+    ".nv-custom-component",
+    ".nv-custom-utility"
+  ],
+  "features": {
+    "components": true,
+    "utilities": true,
+    "animations": true,
+    "responsive": true
+  },
+  "config": {
+    "customProperty": "value",
+    "customOption": true
+  }
+}
+

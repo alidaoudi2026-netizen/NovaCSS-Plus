@@ -1,0 +1,483 @@
+/*!
+ * NovaCSS AI-Powered Design System
+ * Smart color generation and adaptive theming
+ */
+
+/* AI-Generated Color Palettes */
+:root {
+  /* Primary Palette - AI Generated */
+  --nv-ai-primary-50: #eff6ff;
+  --nv-ai-primary-100: #dbeafe;
+  --nv-ai-primary-200: #bfdbfe;
+  --nv-ai-primary-300: #93c5fd;
+  --nv-ai-primary-400: #60a5fa;
+  --nv-ai-primary-500: #3b82f6;
+  --nv-ai-primary-600: #2563eb;
+  --nv-ai-primary-700: #1d4ed8;
+  --nv-ai-primary-800: #1e40af;
+  --nv-ai-primary-900: #1e3a8a;
+  
+  /* Secondary Palette - AI Generated */
+  --nv-ai-secondary-50: #f0fdf4;
+  --nv-ai-secondary-100: #dcfce7;
+  --nv-ai-secondary-200: #bbf7d0;
+  --nv-ai-secondary-300: #86efac;
+  --nv-ai-secondary-400: #4ade80;
+  --nv-ai-secondary-500: #22c55e;
+  --nv-ai-secondary-600: #16a34a;
+  --nv-ai-secondary-700: #15803d;
+  --nv-ai-secondary-800: #166534;
+  --nv-ai-secondary-900: #14532d;
+  
+  /* Accent Palette - AI Generated */
+  --nv-ai-accent-50: #fef7ff;
+  --nv-ai-accent-100: #fce7ff;
+  --nv-ai-accent-200: #f8d0fe;
+  --nv-ai-accent-300: #f2abfc;
+  --nv-ai-accent-400: #e879f9;
+  --nv-ai-accent-500: #d946ef;
+  --nv-ai-accent-600: #c026d3;
+  --nv-ai-accent-700: #a21caf;
+  --nv-ai-accent-800: #86198f;
+  --nv-ai-accent-900: #701a75;
+  
+  /* Neutral Palette - AI Generated */
+  --nv-ai-neutral-50: #fafafa;
+  --nv-ai-neutral-100: #f5f5f5;
+  --nv-ai-neutral-200: #e5e5e5;
+  --nv-ai-neutral-300: #d4d4d4;
+  --nv-ai-neutral-400: #a3a3a3;
+  --nv-ai-neutral-500: #737373;
+  --nv-ai-neutral-600: #525252;
+  --nv-ai-neutral-700: #404040;
+  --nv-ai-neutral-800: #262626;
+  --nv-ai-neutral-900: #171717;
+  
+  /* Semantic Colors - AI Generated */
+  --nv-ai-success-50: #f0fdf4;
+  --nv-ai-success-500: #22c55e;
+  --nv-ai-success-900: #14532d;
+  
+  --nv-ai-warning-50: #fffbeb;
+  --nv-ai-warning-500: #f59e0b;
+  --nv-ai-warning-900: #78350f;
+  
+  --nv-ai-error-50: #fef2f2;
+  --nv-ai-error-500: #ef4444;
+  --nv-ai-error-900: #7f1d1d;
+  
+  --nv-ai-info-50: #eff6ff;
+  --nv-ai-info-500: #3b82f6;
+  --nv-ai-info-900: #1e3a8a;
+}
+
+/* AI Color Utilities */
+.nv-ai-primary-50 { color: var(--nv-ai-primary-50); }
+.nv-ai-primary-100 { color: var(--nv-ai-primary-100); }
+.nv-ai-primary-200 { color: var(--nv-ai-primary-200); }
+.nv-ai-primary-300 { color: var(--nv-ai-primary-300); }
+.nv-ai-primary-400 { color: var(--nv-ai-primary-400); }
+.nv-ai-primary-500 { color: var(--nv-ai-primary-500); }
+.nv-ai-primary-600 { color: var(--nv-ai-primary-600); }
+.nv-ai-primary-700 { color: var(--nv-ai-primary-700); }
+.nv-ai-primary-800 { color: var(--nv-ai-primary-800); }
+.nv-ai-primary-900 { color: var(--nv-ai-primary-900); }
+
+.nv-bg-ai-primary-50 { background-color: var(--nv-ai-primary-50); }
+.nv-bg-ai-primary-100 { background-color: var(--nv-ai-primary-100); }
+.nv-bg-ai-primary-200 { background-color: var(--nv-ai-primary-200); }
+.nv-bg-ai-primary-300 { background-color: var(--nv-ai-primary-300); }
+.nv-bg-ai-primary-400 { background-color: var(--nv-ai-primary-400); }
+.nv-bg-ai-primary-500 { background-color: var(--nv-ai-primary-500); }
+.nv-bg-ai-primary-600 { background-color: var(--nv-ai-primary-600); }
+.nv-bg-ai-primary-700 { background-color: var(--nv-ai-primary-700); }
+.nv-bg-ai-primary-800 { background-color: var(--nv-ai-primary-800); }
+.nv-bg-ai-primary-900 { background-color: var(--nv-ai-primary-900); }
+
+/* Adaptive Color System */
+.nv-adaptive-primary {
+  color: var(--nv-ai-primary-600);
+  background-color: var(--nv-ai-primary-50);
+  border-color: var(--nv-ai-primary-200);
+}
+
+.nv-adaptive-secondary {
+  color: var(--nv-ai-secondary-600);
+  background-color: var(--nv-ai-secondary-50);
+  border-color: var(--nv-ai-secondary-200);
+}
+
+.nv-adaptive-accent {
+  color: var(--nv-ai-accent-600);
+  background-color: var(--nv-ai-accent-50);
+  border-color: var(--nv-ai-accent-200);
+}
+
+/* Smart Contrast Colors */
+.nv-smart-contrast {
+  color: color-contrast(var(--nv-color-background) vs var(--nv-ai-primary-500), var(--nv-ai-primary-900));
+}
+
+.nv-smart-contrast-bg {
+  background-color: color-contrast(var(--nv-color-text) vs var(--nv-ai-primary-500), var(--nv-ai-primary-900));
+}
+
+/* AI-Generated Gradients */
+.nv-gradient-ai-primary {
+  background: linear-gradient(135deg, 
+    var(--nv-ai-primary-400) 0%, 
+    var(--nv-ai-primary-600) 50%, 
+    var(--nv-ai-primary-800) 100%);
+}
+
+.nv-gradient-ai-secondary {
+  background: linear-gradient(135deg, 
+    var(--nv-ai-secondary-400) 0%, 
+    var(--nv-ai-secondary-600) 50%, 
+    var(--nv-ai-secondary-800) 100%);
+}
+
+.nv-gradient-ai-accent {
+  background: linear-gradient(135deg, 
+    var(--nv-ai-accent-400) 0%, 
+    var(--nv-ai-accent-600) 50%, 
+    var(--nv-ai-accent-800) 100%);
+}
+
+.nv-gradient-ai-rainbow {
+  background: linear-gradient(45deg, 
+    var(--nv-ai-primary-500) 0%, 
+    var(--nv-ai-secondary-500) 25%, 
+    var(--nv-ai-accent-500) 50%, 
+    var(--nv-ai-primary-700) 75%, 
+    var(--nv-ai-secondary-700) 100%);
+}
+
+/* Dynamic Color Mixing */
+.nv-mix-primary-light {
+  background-color: color-mix(in srgb, var(--nv-ai-primary-500) 20%, var(--nv-color-background));
+}
+
+.nv-mix-primary-medium {
+  background-color: color-mix(in srgb, var(--nv-ai-primary-500) 50%, var(--nv-color-background));
+}
+
+.nv-mix-primary-heavy {
+  background-color: color-mix(in srgb, var(--nv-ai-primary-500) 80%, var(--nv-color-background));
+}
+
+/* AI-Powered Component Variants */
+.nv-btn-ai-primary {
+  background: var(--nv-gradient-ai-primary);
+  color: white;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 10px 20px rgba(var(--nv-ai-primary-500-rgb), 0.3),
+      0 0 0 1px rgba(var(--nv-ai-primary-500-rgb), 0.1);
+  }
+}
+
+.nv-card-ai {
+  background: var(--nv-color-surface);
+  border: 1px solid var(--nv-ai-neutral-200);
+  border-radius: var(--nv-radius-lg);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--nv-ai-primary-300);
+  }
+  
+  .nv-card-header {
+    background: var(--nv-gradient-ai-primary);
+    color: white;
+    margin: calc(-1 * var(--nv-spacing-lg)) calc(-1 * var(--nv-spacing-lg)) var(--nv-spacing-lg);
+    padding: var(--nv-spacing-lg);
+    border-radius: var(--nv-radius-lg) var(--nv-radius-lg) 0 0;
+  }
+}
+
+/* AI-Generated Shadows */
+.nv-shadow-ai-sm {
+  box-shadow: 
+    0 1px 2px 0 rgba(var(--nv-ai-primary-500-rgb), 0.05),
+    0 1px 3px 0 rgba(var(--nv-ai-primary-500-rgb), 0.1);
+}
+
+.nv-shadow-ai-md {
+  box-shadow: 
+    0 4px 6px -1px rgba(var(--nv-ai-primary-500-rgb), 0.1),
+    0 2px 4px -1px rgba(var(--nv-ai-primary-500-rgb), 0.06);
+}
+
+.nv-shadow-ai-lg {
+  box-shadow: 
+    0 10px 15px -3px rgba(var(--nv-ai-primary-500-rgb), 0.1),
+    0 4px 6px -2px rgba(var(--nv-ai-primary-500-rgb), 0.05);
+}
+
+.nv-shadow-ai-xl {
+  box-shadow: 
+    0 20px 25px -5px rgba(var(--nv-ai-primary-500-rgb), 0.1),
+    0 10px 10px -5px rgba(var(--nv-ai-primary-500-rgb), 0.04);
+}
+
+.nv-shadow-ai-glow {
+  box-shadow: 
+    0 0 20px rgba(var(--nv-ai-primary-500-rgb), 0.3),
+    0 0 40px rgba(var(--nv-ai-primary-500-rgb), 0.1);
+}
+
+/* AI-Powered Form Controls */
+.nv-input-ai {
+  border: 2px solid var(--nv-ai-neutral-200);
+  border-radius: var(--nv-radius-md);
+  padding: var(--nv-spacing-sm) var(--nv-spacing-md);
+  transition: all 0.3s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: var(--nv-ai-primary-500);
+    box-shadow: 
+      0 0 0 3px rgba(var(--nv-ai-primary-500-rgb), 0.1),
+      0 0 0 1px var(--nv-ai-primary-500);
+  }
+  
+  &:invalid {
+    border-color: var(--nv-ai-error-500);
+    box-shadow: 
+      0 0 0 3px rgba(var(--nv-ai-error-500-rgb), 0.1),
+      0 0 0 1px var(--nv-ai-error-500);
+  }
+  
+  &:valid {
+    border-color: var(--nv-ai-success-500);
+  }
+}
+
+/* AI-Generated Animations */
+@keyframes nv-ai-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes nv-ai-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(var(--nv-ai-primary-500-rgb), 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(var(--nv-ai-primary-500-rgb), 0.6),
+      0 0 30px rgba(var(--nv-ai-primary-500-rgb), 0.4);
+  }
+}
+
+@keyframes nv-ai-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.nv-animate-ai-pulse {
+  animation: nv-ai-pulse 2s ease-in-out infinite;
+}
+
+.nv-animate-ai-glow {
+  animation: nv-ai-glow 2s ease-in-out infinite;
+}
+
+.nv-animate-ai-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--nv-ai-primary-100) 0%,
+    var(--nv-ai-primary-300) 50%,
+    var(--nv-ai-primary-100) 100%
+  );
+  background-size: 200% 100%;
+  animation: nv-ai-shimmer 2s ease-in-out infinite;
+}
+
+/* AI Theme Variants */
+[data-theme="ai-light"] {
+  --nv-color-primary: var(--nv-ai-primary-600);
+  --nv-color-secondary: var(--nv-ai-secondary-600);
+  --nv-color-accent: var(--nv-ai-accent-600);
+  --nv-color-background: var(--nv-ai-neutral-50);
+  --nv-color-surface: var(--nv-ai-neutral-100);
+  --nv-color-text: var(--nv-ai-neutral-900);
+  --nv-color-text-muted: var(--nv-ai-neutral-600);
+  --nv-color-border: var(--nv-ai-neutral-200);
+}
+
+[data-theme="ai-dark"] {
+  --nv-color-primary: var(--nv-ai-primary-400);
+  --nv-color-secondary: var(--nv-ai-secondary-400);
+  --nv-color-accent: var(--nv-ai-accent-400);
+  --nv-color-background: var(--nv-ai-neutral-900);
+  --nv-color-surface: var(--nv-ai-neutral-800);
+  --nv-color-text: var(--nv-ai-neutral-50);
+  --nv-color-text-muted: var(--nv-ai-neutral-400);
+  --nv-color-border: var(--nv-ai-neutral-700);
+}
+
+[data-theme="ai-vibrant"] {
+  --nv-color-primary: var(--nv-ai-primary-500);
+  --nv-color-secondary: var(--nv-ai-secondary-500);
+  --nv-color-accent: var(--nv-ai-accent-500);
+  --nv-color-background: var(--nv-ai-primary-50);
+  --nv-color-surface: var(--nv-ai-secondary-50);
+  --nv-color-text: var(--nv-ai-neutral-900);
+  --nv-color-text-muted: var(--nv-ai-neutral-600);
+  --nv-color-border: var(--nv-ai-primary-200);
+}
+
+/* AI-Powered Responsive Design */
+.nv-ai-responsive {
+  container-type: inline-size;
+  container-name: ai-container;
+}
+
+@container ai-container (min-width: 320px) {
+  .nv-ai-grid {
+    grid-template-columns: 1fr;
+    gap: var(--nv-spacing-sm);
+  }
+}
+
+@container ai-container (min-width: 768px) {
+  .nv-ai-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--nv-spacing-md);
+  }
+}
+
+@container ai-container (min-width: 1024px) {
+  .nv-ai-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--nv-spacing-lg);
+  }
+}
+
+/* AI-Generated Micro-interactions */
+.nv-micro-bounce {
+  transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.nv-micro-slide {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateX(4px);
+  }
+}
+
+.nv-micro-rotate {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: rotate(5deg);
+  }
+}
+
+/* AI-Powered Accessibility */
+.nv-ai-focus {
+  &:focus-visible {
+    outline: 2px solid var(--nv-ai-primary-500);
+    outline-offset: 2px;
+    box-shadow: 
+      0 0 0 4px rgba(var(--nv-ai-primary-500-rgb), 0.1),
+      0 0 0 2px var(--nv-ai-primary-500);
+  }
+}
+
+.nv-ai-high-contrast {
+  @media (prefers-contrast: high) {
+    --nv-color-primary: var(--nv-ai-primary-900);
+    --nv-color-secondary: var(--nv-ai-secondary-900);
+    --nv-color-text: var(--nv-ai-neutral-900);
+    --nv-color-background: var(--nv-ai-neutral-50);
+    --nv-color-border: var(--nv-ai-neutral-900);
+  }
+}
+
+/* AI-Generated Loading States */
+.nv-loading-ai {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(var(--nv-ai-primary-500-rgb), 0.4),
+      transparent
+    );
+    animation: nv-ai-shimmer 1.5s infinite;
+  }
+}
+
+.nv-skeleton-ai {
+  background: linear-gradient(
+    90deg,
+    var(--nv-ai-neutral-200) 25%,
+    var(--nv-ai-primary-100) 50%,
+    var(--nv-ai-neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: nv-ai-shimmer 1.5s infinite;
+}
+

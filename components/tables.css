@@ -1,0 +1,373 @@
+/*!
+ * NovaCSS Table System
+ * Advanced table components with modern styling
+ */
+
+/* Table Base */
+.nv-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--nv-color-surface);
+  border-radius: var(--nv-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--nv-shadow-sm);
+}
+
+/* Table Variants */
+.nv-table-striped tbody tr:nth-child(odd) {
+  background: var(--nv-color-surface);
+}
+
+.nv-table-striped tbody tr:nth-child(even) {
+  background: rgba(var(--nv-color-primary-rgb), 0.02);
+}
+
+.nv-table-bordered {
+  border: 1px solid var(--nv-color-border);
+}
+
+.nv-table-bordered td,
+.nv-table-bordered th {
+  border: 1px solid var(--nv-color-border);
+}
+
+.nv-table-borderless td,
+.nv-table-borderless th {
+  border: none;
+}
+
+.nv-table-hover tbody tr {
+  transition: all 0.2s ease;
+}
+
+.nv-table-hover tbody tr:hover {
+  background: rgba(var(--nv-color-primary-rgb), 0.05);
+  transform: scale(1.01);
+}
+
+/* Table Head */
+.nv-table thead {
+  background: var(--nv-color-primary);
+  color: white;
+}
+
+.nv-table thead th {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  border: none;
+}
+
+.nv-table thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.nv-table thead th.sortable:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Table Body */
+.nv-table tbody td {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.nv-table tbody td:first-child {
+  font-weight: 500;
+}
+
+/* Table Footer */
+.nv-table tfoot {
+  background: var(--nv-color-surface);
+  border-top: 2px solid var(--nv-color-border);
+}
+
+.nv-table tfoot td {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+}
+
+/* Table Sizes */
+.nv-table-sm tbody td,
+.nv-table-sm thead th,
+.nv-table-sm tfoot td {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.nv-table-lg tbody td,
+.nv-table-lg thead th,
+.nv-table-lg tfoot td {
+  padding: 1.5rem 2rem;
+  font-size: 1.125rem;
+}
+
+/* Table Compact */
+.nv-table-compact tbody td,
+.nv-table-compact thead th,
+.nv-table-compact tfoot td {
+  padding: 0.75rem 1.25rem;
+}
+
+/* Table Responsive */
+.nv-table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nv-table-responsive .nv-table {
+  min-width: 600px;
+}
+
+/* Table Card */
+.nv-table-card {
+  background: var(--nv-color-surface);
+  border-radius: var(--nv-radius-lg);
+  box-shadow: var(--nv-shadow-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.nv-table-card-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--nv-color-border);
+}
+
+.nv-table-card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--nv-color-text);
+  margin: 0;
+}
+
+.nv-table-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Table Actions */
+.nv-table-row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nv-table-action-btn {
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--nv-color-text-muted);
+  cursor: pointer;
+  border-radius: var(--nv-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.nv-table-action-btn:hover {
+  background: var(--nv-color-surface);
+  color: var(--nv-color-primary);
+}
+
+.nv-table-action-btn-danger:hover {
+  color: var(--nv-color-danger);
+}
+
+/* Table Status */
+.nv-table-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--nv-radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.nv-table-status-success {
+  background: rgba(var(--nv-color-success-rgb), 0.1);
+  color: var(--nv-color-success);
+}
+
+.nv-table-status-warning {
+  background: rgba(var(--nv-color-warning-rgb), 0.1);
+  color: var(--nv-color-warning);
+}
+
+.nv-table-status-danger {
+  background: rgba(var(--nv-color-danger-rgb), 0.1);
+  color: var(--nv-color-danger);
+}
+
+.nv-table-status-info {
+  background: rgba(var(--nv-color-info-rgb), 0.1);
+  color: var(--nv-color-info);
+}
+
+/* Table Empty State */
+.nv-table-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--nv-color-text-muted);
+}
+
+.nv-table-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.nv-table-empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--nv-color-text);
+}
+
+.nv-table-empty-description {
+  font-size: 1rem;
+  color: var(--nv-color-text-muted);
+}
+
+/* Table Loading State */
+.nv-table-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.nv-table-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--nv-radius-lg);
+}
+
+.nv-table-loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 4px solid var(--nv-color-border);
+  border-top-color: var(--nv-color-primary);
+  border-radius: 50%;
+  animation: nv-spin 1s linear infinite;
+}
+
+/* Table Pagination */
+.nv-table-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  margin-top: 1rem;
+}
+
+.nv-table-pagination-info {
+  color: var(--nv-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.nv-table-pagination-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nv-table-pagination-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--nv-color-border);
+  background: var(--nv-color-surface);
+  color: var(--nv-color-text);
+  border-radius: var(--nv-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.nv-table-pagination-btn:hover:not(:disabled) {
+  background: var(--nv-color-primary);
+  color: white;
+  border-color: var(--nv-color-primary);
+}
+
+.nv-table-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nv-table-pagination-btn-active {
+  background: var(--nv-color-primary);
+  color: white;
+  border-color: var(--nv-color-primary);
+}
+
+/* Table Advanced Features */
+.nv-table-expandable tbody tr.expanded {
+  background: var(--nv-color-surface);
+}
+
+.nv-table-expandable .nv-table-expand-btn {
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--nv-color-text-muted);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nv-table-expandable .nv-table-expand-btn.expanded {
+  transform: rotate(90deg);
+}
+
+.nv-table-nested {
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .nv-table {
+  background: var(--nv-color-surface);
+}
+
+[data-theme="dark"] .nv-table thead {
+  background: var(--nv-color-primary);
+}
+
+[data-theme="dark"] .nv-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Print Styles */
+@media print {
+  .nv-table {
+    box-shadow: none;
+  }
+  
+  .nv-table thead {
+    background: #000 !important;
+    color: #fff !important;
+  }
+  
+  .nv-table tbody tr:hover {
+    background: transparent !important;
+  }
+  
+  .nv-table-pagination {
+    display: none;
+  }
+}
+

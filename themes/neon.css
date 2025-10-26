@@ -1,0 +1,762 @@
+/*!
+ * NovaCSS Neon Theme
+ * Cyberpunk-inspired neon theme
+ */
+
+[data-theme="neon"] {
+  /* Color System */
+  --nv-color-primary: #00ffff;
+  --nv-color-primary-hover: #00e6e6;
+  --nv-color-primary-light: #33ffff;
+  --nv-color-primary-dark: #00cccc;
+  
+  --nv-color-secondary: #ff00ff;
+  --nv-color-secondary-hover: #e600e6;
+  --nv-color-secondary-light: #ff33ff;
+  --nv-color-secondary-dark: #cc00cc;
+  
+  --nv-color-success: #00ff00;
+  --nv-color-success-hover: #00e600;
+  --nv-color-warning: #ffff00;
+  --nv-color-warning-hover: #e6e600;
+  --nv-color-danger: #ff0080;
+  --nv-color-danger-hover: #e60073;
+  --nv-color-info: #0080ff;
+  --nv-color-info-hover: #0073e6;
+  
+  --nv-color-background: #000000;
+  --nv-color-surface: #111111;
+  --nv-color-surface-hover: #222222;
+  --nv-color-text: #ffffff;
+  --nv-color-text-muted: #cccccc;
+  --nv-color-text-light: #999999;
+  --nv-color-border: #333333;
+  --nv-color-border-light: #444444;
+  
+  /* Shadows */
+  --nv-shadow-sm: 0 1px 2px 0 rgba(0, 255, 255, 0.3);
+  --nv-shadow-base: 0 1px 3px 0 rgba(0, 255, 255, 0.3), 0 1px 2px 0 rgba(0, 255, 255, 0.2);
+  --nv-shadow-md: 0 4px 6px -1px rgba(0, 255, 255, 0.3), 0 2px 4px -1px rgba(0, 255, 255, 0.2);
+  --nv-shadow-lg: 0 10px 15px -3px rgba(0, 255, 255, 0.3), 0 4px 6px -2px rgba(0, 255, 255, 0.2);
+  --nv-shadow-xl: 0 20px 25px -5px rgba(0, 255, 255, 0.3), 0 10px 10px -5px rgba(0, 255, 255, 0.2);
+  --nv-shadow-2xl: 0 25px 50px -12px rgba(0, 255, 255, 0.4);
+  --nv-shadow-inner: inset 0 2px 4px 0 rgba(0, 255, 255, 0.2);
+  --nv-shadow-none: 0 0 #0000;
+  
+  /* Gradients */
+  --nv-gradient-primary: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+  --nv-gradient-secondary: linear-gradient(135deg, #ff00ff 0%, #00ff00 100%);
+  --nv-gradient-sunset: linear-gradient(135deg, #ffff00 0%, #ff0080 100%);
+  --nv-gradient-ocean: linear-gradient(135deg, #0080ff 0%, #00ffff 100%);
+  
+  /* Theme-specific styles */
+  color-scheme: dark;
+}
+
+[data-theme="neon"] body {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+    #000000;
+  background-attachment: fixed;
+  color: var(--nv-color-text);
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+[data-theme="neon"] .card {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-primary);
+  border-radius: var(--nv-radius-md);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="neon"] .card:hover {
+  border-color: var(--nv-color-secondary);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.4),
+    inset 0 0 20px rgba(255, 0, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+[data-theme="neon"] .modal-content {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-primary);
+  border-radius: var(--nv-radius-md);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.5),
+    inset 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .alert {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-primary);
+  border-radius: var(--nv-radius-md);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .form-input,
+[data-theme="neon"] .form-textarea,
+[data-theme="neon"] .form-select {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-color-text);
+  transition: all var(--nv-transition-base);
+}
+
+[data-theme="neon"] .form-input:focus,
+[data-theme="neon"] .form-textarea:focus,
+[data-theme="neon"] .form-select:focus {
+  border-color: var(--nv-color-primary);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .btn {
+  background-color: var(--nv-color-primary);
+  border: 1px solid var(--nv-color-primary);
+  border-radius: var(--nv-radius-md);
+  color: #000000;
+  font-weight: var(--nv-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all var(--nv-transition-base);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="neon"] .btn:hover {
+  background-color: var(--nv-color-primary-hover);
+  border-color: var(--nv-color-primary-hover);
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.5),
+    inset 0 0 20px rgba(0, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+[data-theme="neon"] .btn:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 0 5px rgba(0, 255, 255, 0.3),
+    inset 0 0 5px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .btn-secondary {
+  background-color: var(--nv-color-secondary);
+  border-color: var(--nv-color-secondary);
+  box-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.3),
+    inset 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+[data-theme="neon"] .btn-secondary:hover {
+  background-color: var(--nv-color-secondary-hover);
+  border-color: var(--nv-color-secondary-hover);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.5),
+    inset 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+[data-theme="neon"] .btn-outline-primary {
+  background-color: transparent;
+  border-color: var(--nv-color-primary);
+  color: var(--nv-color-primary);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .btn-outline-primary:hover {
+  background-color: var(--nv-color-primary);
+  color: #000000;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.5),
+    inset 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+[data-theme="neon"] .badge {
+  background-color: var(--nv-color-primary);
+  color: #000000;
+  border-radius: var(--nv-radius-base);
+  font-weight: var(--nv-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 
+    0 0 5px rgba(0, 255, 255, 0.3),
+    inset 0 0 5px rgba(0, 255, 255, 0.1);
+}
+
+/* Neon theme specific components */
+[data-theme="neon"] .neon-glow {
+  box-shadow: 
+    0 0 5px var(--nv-color-primary),
+    0 0 10px var(--nv-color-primary),
+    0 0 15px var(--nv-color-primary),
+    0 0 20px var(--nv-color-primary);
+}
+
+[data-theme="neon"] .neon-glow:hover {
+  box-shadow: 
+    0 0 10px var(--nv-color-primary),
+    0 0 20px var(--nv-color-primary),
+    0 0 30px var(--nv-color-primary),
+    0 0 40px var(--nv-color-primary);
+}
+
+[data-theme="neon"] .neon-text {
+  color: var(--nv-color-primary);
+  text-shadow: 
+    0 0 5px var(--nv-color-primary),
+    0 0 10px var(--nv-color-primary),
+    0 0 15px var(--nv-color-primary),
+    0 0 20px var(--nv-color-primary);
+}
+
+[data-theme="neon"] .neon-text-secondary {
+  color: var(--nv-color-secondary);
+  text-shadow: 
+    0 0 5px var(--nv-color-secondary),
+    0 0 10px var(--nv-color-secondary),
+    0 0 15px var(--nv-color-secondary),
+    0 0 20px var(--nv-color-secondary);
+}
+
+[data-theme="neon"] .neon-border {
+  border: 1px solid var(--nv-color-primary);
+  box-shadow: 
+    0 0 5px var(--nv-color-primary),
+    0 0 10px var(--nv-color-primary),
+    inset 0 0 5px var(--nv-color-primary);
+}
+
+[data-theme="neon"] .neon-border-secondary {
+  border: 1px solid var(--nv-color-secondary);
+  box-shadow: 
+    0 0 5px var(--nv-color-secondary),
+    0 0 10px var(--nv-color-secondary),
+    inset 0 0 5px var(--nv-color-secondary);
+}
+
+[data-theme="neon"] .cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+[data-theme="neon"] .cyber-grid:hover {
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.2) 1px, transparent 1px);
+}
+
+[data-theme="neon"] .cyber-border {
+  border: 1px solid var(--nv-color-primary);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .cyber-border:hover {
+  border-color: var(--nv-color-secondary);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.4),
+    inset 0 0 20px rgba(255, 0, 255, 0.1);
+}
+
+[data-theme="neon"] .cyber-text {
+  color: var(--nv-color-primary);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+[data-theme="neon"] .cyber-text-secondary {
+  color: var(--nv-color-secondary);
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+[data-theme="neon"] .holographic {
+  background: linear-gradient(
+    45deg,
+    var(--nv-color-primary),
+    var(--nv-color-secondary),
+    var(--nv-color-info),
+    var(--nv-color-primary)
+  );
+  background-size: 400% 400%;
+  animation: holographic 3s ease infinite;
+}
+
+@keyframes holographic {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+[data-theme="neon"] .holographic-text {
+  background: linear-gradient(
+    45deg,
+    var(--nv-color-primary),
+    var(--nv-color-secondary),
+    var(--nv-color-info),
+    var(--nv-color-primary)
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: holographic 3s ease infinite;
+}
+
+[data-theme="neon"] .neon-button {
+  background-color: transparent;
+  border: 2px solid var(--nv-color-primary);
+  color: var(--nv-color-primary);
+  font-weight: var(--nv-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: var(--nv-spacing-sm) var(--nv-spacing-lg);
+  border-radius: var(--nv-radius-md);
+  transition: all var(--nv-transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="neon"] .neon-button:hover {
+  background-color: var(--nv-color-primary);
+  color: #000000;
+  box-shadow: 
+    0 0 20px var(--nv-color-primary),
+    inset 0 0 20px rgba(0, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+[data-theme="neon"] .neon-button:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 0 10px var(--nv-color-primary),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] .neon-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+[data-theme="neon"] .neon-button:hover::before {
+  left: 100%;
+}
+
+[data-theme="neon"] .neon-card {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-primary);
+  border-radius: var(--nv-radius-md);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  transition: all var(--nv-transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="neon"] .neon-card:hover {
+  border-color: var(--nv-color-secondary);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.4),
+    inset 0 0 20px rgba(255, 0, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+[data-theme="neon"] .neon-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(0, 255, 255, 0.05),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--nv-transition-base);
+}
+
+[data-theme="neon"] .neon-card:hover::before {
+  opacity: 1;
+}
+
+[data-theme="neon"] .neon-input {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-color-text);
+  padding: var(--nv-spacing-sm) var(--nv-spacing-md);
+  transition: all var(--nv-transition-base);
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+[data-theme="neon"] .neon-input:focus {
+  border-color: var(--nv-color-primary);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  outline: none;
+}
+
+[data-theme="neon"] .neon-input::placeholder {
+  color: var(--nv-color-text-muted);
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+/* Neon theme animations */
+[data-theme="neon"] .animate-glow {
+  animation: glow-neon 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-neon {
+  from {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.3),
+      inset 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 0 30px rgba(0, 255, 255, 0.5),
+      inset 0 0 30px rgba(0, 255, 255, 0.2);
+  }
+}
+
+[data-theme="neon"] .animate-pulse-neon {
+  animation: pulse-neon 1s ease-in-out infinite;
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+[data-theme="neon"] .animate-flicker {
+  animation: flicker 0.15s infinite linear;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+[data-theme="neon"] .animate-float {
+  animation: float-neon 3s ease-in-out infinite;
+}
+
+@keyframes float-neon {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+[data-theme="neon"] .animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="neon"] .animate-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer-neon 2s infinite;
+}
+
+@keyframes shimmer-neon {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Neon theme scrollbars */
+[data-theme="neon"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="neon"] ::-webkit-scrollbar-track {
+  background: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+}
+
+[data-theme="neon"] ::-webkit-scrollbar-thumb {
+  background: var(--nv-color-primary);
+  border-radius: var(--nv-radius-sm);
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+[data-theme="neon"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--nv-color-primary-hover);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Neon theme focus styles */
+[data-theme="neon"] :focus-visible {
+  outline: 2px solid var(--nv-color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Neon theme selection */
+[data-theme="neon"] ::selection {
+  background-color: var(--nv-color-primary);
+  color: #000000;
+}
+
+/* Neon theme code blocks */
+[data-theme="neon"] code {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-danger);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-sm);
+  box-shadow: 0 0 5px rgba(255, 0, 128, 0.3);
+}
+
+[data-theme="neon"] pre {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] pre code {
+  background: none;
+  border: none;
+  color: var(--nv-color-text);
+  box-shadow: none;
+}
+
+/* Neon theme blockquotes */
+[data-theme="neon"] blockquote {
+  border-left: 4px solid var(--nv-color-primary);
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+  border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+/* Neon theme tables */
+[data-theme="neon"] table {
+  border-collapse: collapse;
+  border: 1px solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  overflow: hidden;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="neon"] th,
+[data-theme="neon"] td {
+  border-bottom: 1px solid var(--nv-color-border);
+  padding: var(--nv-spacing-md);
+}
+
+[data-theme="neon"] th {
+  background-color: var(--nv-color-surface);
+  font-weight: var(--nv-font-weight-semibold);
+  color: var(--nv-color-text);
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+[data-theme="neon"] tr:hover {
+  background-color: var(--nv-color-surface);
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+
+/* Neon theme forms */
+[data-theme="neon"] .form-input:disabled,
+[data-theme="neon"] .form-textarea:disabled,
+[data-theme="neon"] .form-select:disabled {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-theme="neon"] .form-input.error,
+[data-theme="neon"] .form-textarea.error,
+[data-theme="neon"] .form-select.error {
+  border-color: var(--nv-color-danger);
+  box-shadow: 
+    0 0 10px rgba(255, 0, 128, 0.3),
+    inset 0 0 10px rgba(255, 0, 128, 0.1);
+}
+
+[data-theme="neon"] .form-input.error:focus,
+[data-theme="neon"] .form-textarea.error:focus,
+[data-theme="neon"] .form-select.error:focus {
+  border-color: var(--nv-color-danger);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 128, 0.5),
+    inset 0 0 20px rgba(255, 0, 128, 0.2);
+}
+
+[data-theme="neon"] .form-input.success,
+[data-theme="neon"] .form-textarea.success,
+[data-theme="neon"] .form-select.success {
+  border-color: var(--nv-color-success);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 0, 0.3),
+    inset 0 0 10px rgba(0, 255, 0, 0.1);
+}
+
+[data-theme="neon"] .form-input.success:focus,
+[data-theme="neon"] .form-textarea.success:focus,
+[data-theme="neon"] .form-select.success:focus {
+  border-color: var(--nv-color-success);
+  box-shadow: 
+    0 0 20px rgba(0, 255, 0, 0.5),
+    inset 0 0 20px rgba(0, 255, 0, 0.2);
+}
+
+/* Neon theme loading states */
+[data-theme="neon"] .loading {
+  background: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 25%,
+    var(--nv-color-primary) 50%,
+    var(--nv-color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-neon 1.5s infinite;
+}
+
+@keyframes loading-neon {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Neon theme transitions */
+[data-theme="neon"] * {
+  transition: 
+    background-color var(--nv-transition-base),
+    border-color var(--nv-transition-base),
+    color var(--nv-transition-base),
+    box-shadow var(--nv-transition-base),
+    transform var(--nv-transition-base);
+}
+
+/* Neon theme print styles */
+@media print {
+  [data-theme="neon"] {
+    --nv-color-background: #ffffff;
+    --nv-color-text: #000000;
+    --nv-color-border: #000000;
+  }
+  
+  [data-theme="neon"] .card,
+  [data-theme="neon"] .modal-content,
+  [data-theme="neon"] .alert {
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+/* Neon theme specific effects */
+[data-theme="neon"] .matrix-bg {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+}
+
+[data-theme="neon"] .particle-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="neon"] .particle-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, var(--nv-color-primary), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--nv-color-secondary), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--nv-color-info), transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--nv-color-warning), transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: particle-float-neon 20s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes particle-float-neon {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-200px);
+  }
+}
+

@@ -1,0 +1,51 @@
+/*!
+ * NovaCSS Custom Plugin Template
+ * Template for creating custom NovaCSS plugins
+ */
+
+/* Custom Plugin Base */
+.nv-custom {
+  /* Add your custom styles here */
+}
+
+/* Custom Component */
+.nv-custom-component {
+  /* Add your custom component styles here */
+}
+
+/* Custom Utility */
+.nv-custom-utility {
+  /* Add your custom utility styles here */
+}
+
+/* Custom Animations */
+@keyframes nv-custom-animation {
+  0% {
+    /* Add your animation keyframes here */
+  }
+  100% {
+    /* Add your animation keyframes here */
+  }
+}
+
+.nv-custom-animate {
+  animation-name: nv-custom-animation;
+  animation-duration: 0.3s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+}
+
+/* Custom Responsive Styles */
+@media (max-width: 767px) {
+  .nv-custom-responsive {
+    /* Add your responsive styles here */
+  }
+}
+
+/* Custom Print Styles */
+@media print {
+  .nv-custom-print {
+    /* Add your print styles here */
+  }
+}
+

@@ -1,0 +1,39 @@
+{
+  "name": "typography",
+  "version": "1.0.0",
+  "description": "Enhanced typography system with advanced text styling",
+  "enabled": true,
+  "dependencies": ["base"],
+  "selectors": [
+    ".nv-prose",
+    ".nv-text-lg",
+    ".nv-heading",
+    ".nv-text-gradient",
+    ".nv-text-shadow",
+    ".nv-text-outline",
+    ".nv-text-3d",
+    ".nv-text-neon",
+    ".nv-text-holographic",
+    ".nv-text-animated"
+  ],
+  "features": {
+    "prose": true,
+    "gradients": true,
+    "shadows": true,
+    "outlines": true,
+    "3d": true,
+    "neon": true,
+    "holographic": true,
+    "animations": true,
+    "responsive": true
+  },
+  "config": {
+    "proseMaxWidth": "65ch",
+    "headingScale": "1.25",
+    "lineHeight": "1.6",
+    "fontSmoothing": true,
+    "ligatures": true,
+    "kerning": true
+  }
+}
+

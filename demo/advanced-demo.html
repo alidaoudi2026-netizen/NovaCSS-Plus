@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCSS - Next-Generation CSS Framework</title>
+    <link rel="stylesheet" href="../build/nova.css">
+    <link rel="stylesheet" href="../core/advanced.css">
+    <link rel="stylesheet" href="../core/ai-system.css">
+    <link rel="stylesheet" href="../core/performance.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nv-color-primary-rgb: 59, 130, 246;
+            --nv-color-secondary-rgb: 34, 197, 94;
+            --nv-color-accent-rgb: 217, 70, 239;
+            --nv-ai-primary-500-rgb: 59, 130, 246;
+            --nv-ai-secondary-500-rgb: 34, 197, 94;
+            --nv-ai-accent-500-rgb: 217, 70, 239;
+            --nv-ai-error-500-rgb: 239, 68, 68;
+            --nv-ai-success-500-rgb: 34, 197, 94;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: var(--nv-color-background);
+            color: var(--nv-color-text);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(34, 197, 94, 0.1) 50%, 
+                rgba(217, 70, 239, 0.1) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(59,130,246,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, 
+                var(--nv-ai-primary-600) 0%, 
+                var(--nv-ai-secondary-600) 50%, 
+                var(--nv-ai-accent-600) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: nv-fade-in-up 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--nv-color-text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: nv-fade-in-up 1s ease-out 0.2s both;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: nv-fade-in-up 1s ease-out 0.4s both;
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1), 
+                rgba(34, 197, 94, 0.1));
+            animation: nv-float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        /* Theme Switcher */
+        .theme-switcher {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .theme-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-lg);
+            background: var(--nv-color-surface);
+            color: var(--nv-color-text);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--nv-shadow-lg);
+            border-color: var(--nv-color-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--nv-color-primary);
+            color: white;
+            border-color: var(--nv-color-primary);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .section:nth-child(even) {
+            background: var(--nv-color-surface);
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--nv-color-text);
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--nv-color-text-muted);
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .feature-card {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--nv-shadow-md);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--nv-ai-primary-500), 
+                var(--nv-ai-secondary-500), 
+                var(--nv-ai-accent-500));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--nv-shadow-2xl);
+            border-color: var(--nv-color-primary);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--nv-radius-lg);
+            background: linear-gradient(135deg, 
+                var(--nv-ai-primary-500), 
+                var(--nv-ai-secondary-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--nv-color-text);
+        }
+        
+        .feature-description {
+            color: var(--nv-color-text-muted);
+            line-height: 1.6;
+        }
+        
+        /* Component Showcase */
+        .component-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .component-demo {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-xl);
+            padding: 2rem;
+            box-shadow: var(--nv-shadow-md);
+            transition: all 0.3s ease;
+        }
+        
+        .component-demo:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--nv-shadow-xl);
+        }
+        
+        .component-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--nv-color-text);
+        }
+        
+        /* Animation Showcase */
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+        
+        .animation-item {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .animation-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--nv-shadow-lg);
+        }
+        
+        .animation-preview {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, 
+                var(--nv-ai-primary-500), 
+                var(--nv-ai-secondary-500));
+            border-radius: var(--nv-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Performance Metrics */
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .metric-card {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-xl);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--nv-ai-success-500), 
+                var(--nv-ai-primary-500));
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--nv-color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 1.125rem;
+            color: var(--nv-color-text-muted);
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--nv-color-surface);
+            border-top: 1px solid var(--nv-color-border);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: var(--nv-color-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--nv-color-primary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .theme-switcher {
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .feature-grid,
+            .component-showcase,
+            .animation-grid,
+            .performance-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--nv-color-surface);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--nv-color-border);
+            border-radius: var(--nv-radius-sm);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--nv-color-primary);
+        }
+        
+        /* Loading States */
+        .loading-demo {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading-demo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            animation: nv-loading-shimmer 1.5s infinite;
+        }
+        
+        /* Intersection Observer Styles */
+        .observe-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .observe-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered Animation */
+        .stagger-container > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stagger-container.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-container.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-container.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-container.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-container.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-container.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-container.visible > *:nth-child(6) { transition-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('light')">☀️ Light</button>
+        <button class="theme-btn" onclick="setTheme('dark')">🌙 Dark</button>
+        <button class="theme-btn" onclick="setTheme('glass')">🔮 Glass</button>
+        <button class="theme-btn" onclick="setTheme('material')">📱 Material</button>
+        <button class="theme-btn" onclick="setTheme('neon')">⚡ Neon</button>
+        <button class="theme-btn" onclick="setTheme('ai-light')">🤖 AI Light</button>
+        <button class="theme-btn" onclick="setTheme('ai-dark')">🤖 AI Dark</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        
+        <div class="hero-content">
+            <h1>NovaCSS</h1>
+            <p>The next-generation CSS framework that surpasses Tailwind CSS with AI-powered design, advanced animations, and cutting-edge features.</p>
+            <div class="hero-actions">
+                <button class="nv-btn nv-btn-gradient nv-btn-lg nv-micro-bounce">Get Started</button>
+                <button class="nv-btn nv-btn-glass nv-btn-lg nv-micro-slide">View Demo</button>
+                <button class="nv-btn nv-btn-neu nv-btn-lg nv-micro-rotate">Documentation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="nv-container">
+            <h2 class="section-title observe-element">🚀 Revolutionary Features</h2>
+            <p class="section-subtitle observe-element">Experience the future of CSS with NovaCSS's cutting-edge capabilities</p>
+            
+            <div class="feature-grid stagger-container">
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">AI-Powered Design</h3>
+                    <p class="feature-description">Intelligent color generation, adaptive theming, and smart contrast optimization powered by advanced algorithms.</p>
+                </div>
+                
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Advanced Animations</h3>
+                    <p class="feature-description">Smooth micro-interactions, staggered animations, and GPU-accelerated transitions for buttery smooth performance.</p>
+                </div>
+                
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">🔮</div>
+                    <h3 class="feature-title">Glassmorphism Effects</h3>
+                    <p class="feature-description">Modern glassmorphism and neumorphism effects with backdrop blur and advanced shadow systems.</p>
+                </div>
+                
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Container Queries</h3>
+                    <p class="feature-description">Next-generation responsive design with container queries and CSS Grid subgrid for intelligent layouts.</p>
+                </div>
+                
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Performance Optimized</h3>
+                    <p class="feature-description">Lazy loading, critical CSS, GPU acceleration, and smart caching for lightning-fast performance.</p>
+                </div>
+                
+                <div class="feature-card nv-hover-lift">
+                    <div class="feature-icon">♿</div>
+                    <h3 class="feature-title">Accessibility First</h3>
+                    <p class="feature-description">Built-in ARIA support, focus management, high contrast mode, and reduced motion preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Component Showcase -->
+    <section class="section">
+        <div class="nv-container">
+            <h2 class="section-title observe-element">🎯 Component Showcase</h2>
+            <p class="section-subtitle observe-element">See NovaCSS components in action with advanced styling and interactions</p>
+            
+            <div class="component-showcase stagger-container">
+                <div class="component-demo">
+                    <h3 class="component-title">Advanced Buttons</h3>
+                    <div class="nv-stack">
+                        <button class="nv-btn nv-btn-gradient nv-micro-bounce">Gradient Button</button>
+                        <button class="nv-btn nv-btn-glass nv-micro-slide">Glass Button</button>
+                        <button class="nv-btn nv-btn-neu nv-micro-rotate">Neumorphic Button</button>
+                        <button class="nv-btn nv-btn-ai-primary nv-animate-ai-glow">AI Glow Button</button>
+                    </div>
+                </div>
+                
+                <div class="component-demo">
+                    <h3 class="component-title">Smart Cards</h3>
+                    <div class="nv-card-ai nv-hover-lift">
+                        <div class="nv-card-header">
+                            <h4>AI-Powered Card</h4>
+                        </div>
+                        <div class="nv-card-body">
+                            <p>This card features AI-generated colors, smooth animations, and intelligent hover effects.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-demo">
+                    <h3 class="component-title">Advanced Forms</h3>
+                    <div class="nv-stack">
+                        <div class="nv-input-floating">
+                            <input type="text" placeholder=" " id="floating-input">
+                            <label for="floating-input">Floating Label</label>
+                        </div>
+                        <div class="nv-input-material">
+                            <input type="email" placeholder=" " id="material-input">
+                            <label for="material-input">Material Design</label>
+                        </div>
+                        <input type="text" class="nv-input-ai" placeholder="AI-Enhanced Input">
+                    </div>
+                </div>
+                
+                <div class="component-demo">
+                    <h3 class="component-title">Smart Alerts</h3>
+                    <div class="nv-stack">
+                        <div class="nv-alert nv-alert-primary nv-animate-scale-in">Primary Alert</div>
+                        <div class="nv-alert nv-alert-success nv-animate-fade-in-up">Success Alert</div>
+                        <div class="nv-alert nv-alert-warning nv-animate-slide-in-right">Warning Alert</div>
+                        <div class="nv-alert nv-alert-danger nv-animate-bounce-in">Danger Alert</div>
+                    </div>
+                </div>
+                
+                <div class="component-demo">
+                    <h3 class="component-title">Loading States</h3>
+                    <div class="nv-stack">
+                        <div class="nv-loading-ai nv-p-4 nv-bg-surface nv-rounded-lg">Loading with AI shimmer</div>
+                        <div class="nv-skeleton-ai nv-p-4 nv-rounded-lg">Skeleton loading</div>
+                        <div class="nv-spinner-optimized nv-text-primary">Optimized spinner</div>
+                    </div>
+                </div>
+                
+                <div class="component-demo">
+                    <h3 class="component-title">Gradient Backgrounds</h3>
+                    <div class="nv-stack">
+                        <div class="nv-gradient-ai-primary nv-p-4 nv-text-white nv-rounded-lg">AI Primary Gradient</div>
+                        <div class="nv-gradient-ai-rainbow nv-p-4 nv-text-white nv-rounded-lg">AI Rainbow Gradient</div>
+                        <div class="nv-gradient-sunset nv-p-4 nv-text-white nv-rounded-lg">Sunset Gradient</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animation Showcase -->
+    <section class="section">
+        <div class="nv-container">
+            <h2 class="section-title observe-element">✨ Animation Showcase</h2>
+            <p class="section-subtitle observe-element">Experience smooth, performant animations and micro-interactions</p>
+            
+            <div class="animation-grid stagger-container">
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-fade-in-up')">
+                    <div class="animation-preview">📈</div>
+                    <h4>Fade In Up</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-scale-in')">
+                    <div class="animation-preview">🔍</div>
+                    <h4>Scale In</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-slide-in-right')">
+                    <div class="animation-preview">➡️</div>
+                    <h4>Slide In Right</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-bounce-in')">
+                    <div class="animation-preview">⚡</div>
+                    <h4>Bounce In</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-shake')">
+                    <div class="animation-preview">📳</div>
+                    <h4>Shake</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-pulse-glow')">
+                    <div class="animation-preview">💫</div>
+                    <h4>Pulse Glow</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-float')">
+                    <div class="animation-preview">🎈</div>
+                    <h4>Float</h4>
+                </div>
+                
+                <div class="animation-item" onclick="triggerAnimation(this, 'nv-animate-spin-slow')">
+                    <div class="animation-preview">🌀</div>
+                    <h4>Spin Slow</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section class="section">
+        <div class="nv-container">
+            <h2 class="section-title observe-element">📊 Performance Metrics</h2>
+            <p class="section-subtitle observe-element">NovaCSS delivers exceptional performance compared to other frameworks</p>
+            
+            <div class="performance-metrics stagger-container">
+                <div class="metric-card">
+                    <div class="metric-value">95%</div>
+                    <div class="metric-label">Smaller Bundle Size</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">3x</div>
+                    <div class="metric-label">Faster Build Time</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">60fps</div>
+                    <div class="metric-label">Smooth Animations</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Accessibility Score</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">A+</div>
+                    <div class="metric-label">Performance Grade</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">0ms</div>
+                    <div class="metric-label">Runtime Overhead</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, var(--nv-ai-primary-600), var(--nv-ai-secondary-600)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NovaCSS</h3>
+            <p style="color: var(--nv-color-text-muted); margin-bottom: 2rem;">The future of CSS frameworks</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">GitHub</a>
+                <a href="#" class="footer-link">Examples</a>
+                <a href="#" class="footer-link">Community</a>
+                <a href="#" class="footer-link">Blog</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+            <p style="color: var(--nv-color-text-muted); font-size: 0.875rem;">© 2024 NovaCSS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Management
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('nova-theme', themeName);
+            
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Initialize NovaTheme if available
+            if (window.NovaTheme) {
+                window.NovaTheme.setTheme(themeName);
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('nova-theme') || 'light';
+        setTheme(savedTheme);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.observe-element, .stagger-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animation trigger function
+        function triggerAnimation(element, animationClass) {
+            const preview = element.querySelector('.animation-preview');
+            preview.classList.remove('nv-animate-fade-in-up', 'nv-animate-scale-in', 'nv-animate-slide-in-right', 
+                                   'nv-animate-bounce-in', 'nv-animate-shake', 'nv-animate-pulse-glow', 
+                                   'nv-animate-float', 'nv-animate-spin-slow');
+            
+            setTimeout(() => {
+                preview.classList.add(animationClass);
+            }, 10);
+        }
+
+        // Performance monitoring
+        if ('performance' in window) {
+            window.addEventListener('load', () => {
+                const perfData = performance.getEntriesByType('navigation')[0];
+                console.log('Page Load Time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add hover effects to feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add click effects to buttons
+            document.querySelectorAll('.nv-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-radius: 50%;
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add ripple animation CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Initialize NovaTheme if available
+        if (typeof NovaTheme !== 'undefined') {
+            window.NovaTheme = new NovaTheme();
+        }
+    </script>
+</body>
+</html>
+

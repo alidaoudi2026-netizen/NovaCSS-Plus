@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCSS - Advanced CSS Framework</title>
+    <link rel="stylesheet" href="../build/nova.css">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--nv-color-primary) 0%, var(--nv-color-secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .demo-section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--nv-color-border);
+        }
+        .demo-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--nv-color-text);
+        }
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .theme-switcher button {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-md);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .theme-switcher button:hover {
+            background: var(--nv-color-primary);
+            color: white;
+        }
+        .code-block {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-md);
+            padding: 1rem;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: var(--nv-color-surface);
+            border: 1px solid var(--nv-color-border);
+            border-radius: var(--nv-radius-lg);
+            padding: 2rem;
+            box-shadow: var(--nv-shadow-sm);
+            transition: all 0.2s ease;
+        }
+        .feature-card:hover {
+            box-shadow: var(--nv-shadow-md);
+            transform: translateY(-2px);
+        }
+        .feature-card h3 {
+            color: var(--nv-color-primary);
+            margin-bottom: 1rem;
+        }
+        .installation {
+            background: var(--nv-color-surface);
+            border-radius: var(--nv-radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button onclick="switchTheme()">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="nv-container">
+            <h1>NovaCSS</h1>
+            <p>The next-generation CSS framework that surpasses Tailwind CSS with advanced theming, modular architecture, and powerful utilities.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="nv-btn nv-btn-primary nv-btn-lg">Get Started</button>
+                <button class="nv-btn nv-btn-outline nv-btn-lg">View Docs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>🚀 Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🎨 Advanced Theming</h3>
+                    <p>Dynamic theme switching with CSS variables, multiple predefined themes, and custom theme creation.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🧩 Modular Architecture</h3>
+                    <p>Tree-shakable components and utilities. Import only what you need for optimal performance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔌 Plugin System</h3>
+                    <p>Extensible architecture with a powerful plugin system for custom functionality.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Mobile-first approach with intelligent responsive utilities and components.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>♿ Accessibility First</h3>
+                    <p>Built-in ARIA support, focus management, and semantic HTML patterns.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Performance Optimized</h3>
+                    <p>Minimal runtime, efficient CSS generation, and smart caching strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>📦 Installation</h2>
+            <div class="installation">
+                <h3>Via CLI</h3>
+                <div class="code-block">
+npm install -g nova-css-cli
+nova init my-project
+cd my-project
+nova build
+                </div>
+                
+                <h3>Via CDN</h3>
+                <div class="code-block">
+&lt;link rel="stylesheet" href="https://cdn.novacss.com/nova.min.css"&gt;
+&lt;script src="https://cdn.novacss.com/nova.theme.js"&gt;&lt;/script&gt;
+                </div>
+                
+                <h3>Via NPM</h3>
+                <div class="code-block">
+npm install nova-css
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Demo -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>🎯 Components Demo</h2>
+            
+            <!-- Buttons -->
+            <h3>Buttons</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0;">
+                <button class="nv-btn nv-btn-primary">Primary</button>
+                <button class="nv-btn nv-btn-secondary">Secondary</button>
+                <button class="nv-btn nv-btn-outline">Outline</button>
+                <button class="nv-btn nv-btn-primary nv-btn-sm">Small</button>
+                <button class="nv-btn nv-btn-primary nv-btn-lg">Large</button>
+            </div>
+
+            <!-- Cards -->
+            <h3>Cards</h3>
+            <div class="nv-grid nv-grid-cols-3" style="margin: 1rem 0;">
+                <div class="nv-card">
+                    <div class="nv-card-header">Card Title</div>
+                    <div class="nv-card-body">
+                        This is a sample card with NovaCSS styling. It demonstrates the card component with proper spacing and shadows.
+                    </div>
+                    <div class="nv-card-footer">
+                        <button class="nv-btn nv-btn-primary nv-btn-sm">Action</button>
+                    </div>
+                </div>
+                <div class="nv-card">
+                    <div class="nv-card-header">Another Card</div>
+                    <div class="nv-card-body">
+                        Cards automatically adapt to different themes and provide consistent styling across your application.
+                    </div>
+                </div>
+                <div class="nv-card">
+                    <div class="nv-card-header">Third Card</div>
+                    <div class="nv-card-body">
+                        The card system is fully responsive and works seamlessly with the grid system.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <h3>Alerts</h3>
+            <div style="margin: 1rem 0;">
+                <div class="nv-alert nv-alert-primary">This is a primary alert with important information.</div>
+                <div class="nv-alert nv-alert-success">Success! Your action was completed successfully.</div>
+                <div class="nv-alert nv-alert-warning">Warning: Please review your input before proceeding.</div>
+                <div class="nv-alert nv-alert-danger">Error: Something went wrong. Please try again.</div>
+            </div>
+
+            <!-- Badges -->
+            <h3>Badges</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0;">
+                <span class="nv-badge nv-badge-primary">Primary</span>
+                <span class="nv-badge nv-badge-secondary">Secondary</span>
+                <span class="nv-badge nv-badge-success">Success</span>
+                <span class="nv-badge nv-badge-danger">Danger</span>
+                <span class="nv-badge nv-badge-warning">Warning</span>
+                <span class="nv-badge nv-badge-info">Info</span>
+            </div>
+
+            <!-- Forms -->
+            <h3>Forms</h3>
+            <div style="max-width: 400px; margin: 1rem 0;">
+                <div style="margin-bottom: 1rem;">
+                    <label class="nv-label">Email Address</label>
+                    <input type="email" class="nv-form-control" placeholder="Enter your email">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="nv-label">Message</label>
+                    <textarea class="nv-form-control" rows="4" placeholder="Enter your message"></textarea>
+                </div>
+                <button class="nv-btn nv-btn-primary">Submit</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Utilities Demo -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>🛠️ Utilities Demo</h2>
+            
+            <h3>Spacing</h3>
+            <div style="margin: 1rem 0;">
+                <div class="nv-p-3 nv-bg-primary nv-text-light nv-rounded-md" style="margin-bottom: 1rem;">Padding: 3</div>
+                <div class="nv-m-2 nv-p-2 nv-bg-secondary nv-text-light nv-rounded-md">Margin: 2, Padding: 2</div>
+            </div>
+
+            <h3>Flexbox</h3>
+            <div class="nv-flex nv-justify-between nv-items-center nv-p-3 nv-bg-surface nv-rounded-md" style="margin: 1rem 0;">
+                <div>Left Item</div>
+                <div>Center Item</div>
+                <div>Right Item</div>
+            </div>
+
+            <h3>Grid</h3>
+            <div class="nv-grid nv-grid-cols-4 nv-gap-2" style="margin: 1rem 0;">
+                <div class="nv-p-2 nv-bg-primary nv-text-light nv-rounded-sm nv-text-center">1</div>
+                <div class="nv-p-2 nv-bg-secondary nv-text-light nv-rounded-sm nv-text-center">2</div>
+                <div class="nv-p-2 nv-bg-success nv-text-light nv-rounded-sm nv-text-center">3</div>
+                <div class="nv-p-2 nv-bg-warning nv-text-light nv-rounded-sm nv-text-center">4</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme Demo -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>🎨 Theme System</h2>
+            <p>NovaCSS comes with multiple built-in themes. Switch between them to see the magic!</p>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;">
+                <button class="nv-btn nv-btn-outline" onclick="setTheme('light')">☀️ Light</button>
+                <button class="nv-btn nv-btn-outline" onclick="setTheme('dark')">🌙 Dark</button>
+                <button class="nv-btn nv-btn-outline" onclick="setTheme('glass')">🔮 Glass</button>
+                <button class="nv-btn nv-btn-outline" onclick="setTheme('material')">📱 Material</button>
+                <button class="nv-btn nv-btn-outline" onclick="setTheme('neon')">⚡ Neon</button>
+            </div>
+
+            <div class="nv-card" style="margin: 2rem 0;">
+                <div class="nv-card-header">Theme Preview</div>
+                <div class="nv-card-body">
+                    <p>This card will change appearance based on the selected theme. Each theme has its own color palette, shadows, and styling characteristics.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="nv-btn nv-btn-primary">Primary Button</button>
+                        <button class="nv-btn nv-btn-secondary">Secondary Button</button>
+                        <span class="nv-badge nv-badge-success">Success Badge</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section class="demo-section">
+        <div class="nv-container">
+            <h2>🚀 Getting Started</h2>
+            <div class="installation">
+                <h3>Quick Start</h3>
+                <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en" data-theme="light"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My NovaCSS App&lt;/title&gt;
+    &lt;link rel="stylesheet" href="nova.css"&gt;
+    &lt;script src="nova.theme.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="nv-container"&gt;
+        &lt;h1 class="nv-text-center nv-text-primary"&gt;Hello NovaCSS!&lt;/h1&gt;
+        &lt;button class="nv-btn nv-btn-primary"&gt;Click me&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--nv-color-surface); padding: 3rem 0; margin-top: 4rem;">
+        <div class="nv-container nv-text-center">
+            <h3>NovaCSS</h3>
+            <p>The future of CSS frameworks</p>
+            <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 2rem;">
+                <a href="#" style="color: var(--nv-color-primary);">Documentation</a>
+                <a href="#" style="color: var(--nv-color-primary);">GitHub</a>
+                <a href="#" style="color: var(--nv-color-primary);">Examples</a>
+                <a href="#" style="color: var(--nv-color-primary);">Community</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme switching functionality
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('nova-theme', themeName);
+            
+            // Update theme switcher button text
+            const button = document.querySelector('.theme-switcher button');
+            button.textContent = themeName === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
+        function switchTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('nova-theme') || 'light';
+        setTheme(savedTheme);
+
+        // Initialize NovaTheme if available
+        if (window.NovaTheme) {
+            window.NovaTheme.setTheme(savedTheme);
+        }
+    </script>
+</body>
+</html>
+

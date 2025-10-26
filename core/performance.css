@@ -1,0 +1,553 @@
+/*!
+ * NovaCSS Performance Optimizations
+ * Lazy loading, critical CSS, and performance enhancements
+ */
+
+/* Critical CSS - Above the fold styles */
+.nv-critical {
+  /* Essential layout styles */
+  .nv-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--nv-spacing-md);
+    padding-right: var(--nv-spacing-md);
+  }
+  
+  .nv-hidden {
+    display: none !important;
+  }
+  
+  .nv-block {
+    display: block !important;
+  }
+  
+  .nv-flex {
+    display: flex !important;
+  }
+  
+  .nv-grid {
+    display: grid !important;
+  }
+}
+
+/* Lazy Loading Styles */
+.nv-lazy {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.nv-lazy-loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nv-lazy-image {
+  background-color: var(--nv-color-surface);
+  background-image: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 0%,
+    var(--nv-color-border) 50%,
+    var(--nv-color-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: nv-skeleton-loading 1.5s infinite;
+}
+
+.nv-lazy-image-loaded {
+  background: none;
+  animation: none;
+}
+
+/* Intersection Observer Styles */
+.nv-observe {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nv-observe-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Animation for Observed Elements */
+.nv-observe-stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nv-observe-stagger-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nv-observe-stagger-visible > *:nth-child(1) { transition-delay: 0.1s; }
+.nv-observe-stagger-visible > *:nth-child(2) { transition-delay: 0.2s; }
+.nv-observe-stagger-visible > *:nth-child(3) { transition-delay: 0.3s; }
+.nv-observe-stagger-visible > *:nth-child(4) { transition-delay: 0.4s; }
+.nv-observe-stagger-visible > *:nth-child(5) { transition-delay: 0.5s; }
+.nv-observe-stagger-visible > *:nth-child(6) { transition-delay: 0.6s; }
+
+/* Performance Optimized Animations */
+.nv-perf-animate {
+  will-change: transform, opacity;
+  transform: translateZ(0); /* Force hardware acceleration */
+}
+
+.nv-perf-animate:hover {
+  transform: translateY(-4px) translateZ(0);
+}
+
+/* GPU Acceleration */
+.nv-gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimized Transitions */
+.nv-transition-optimized {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Critical Resource Hints */
+.nv-preload {
+  /* Styles for preloaded resources */
+}
+
+.nv-prefetch {
+  /* Styles for prefetched resources */
+}
+
+/* Optimized Scrolling */
+.nv-smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nv-scroll-snap {
+  scroll-snap-type: y mandatory;
+}
+
+.nv-scroll-snap-item {
+  scroll-snap-align: start;
+}
+
+/* Virtual Scrolling Support */
+.nv-virtual-scroll {
+  overflow-y: auto;
+  height: 400px;
+}
+
+.nv-virtual-item {
+  position: absolute;
+  width: 100%;
+}
+
+/* Optimized Images */
+.nv-img-responsive {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nv-img-lazy {
+  background-color: var(--nv-color-surface);
+  background-image: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 0%,
+    var(--nv-color-border) 50%,
+    var(--nv-color-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: nv-skeleton-loading 1.5s infinite;
+}
+
+.nv-img-lazy-loaded {
+  background: none;
+  animation: none;
+}
+
+/* Optimized Fonts */
+.nv-font-display-swap {
+  font-display: swap;
+}
+
+.nv-font-preload {
+  font-display: block;
+}
+
+/* Critical CSS Loading States */
+.nv-loading-critical {
+  position: relative;
+}
+
+.nv-loading-critical::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--nv-color-surface);
+  z-index: 1;
+}
+
+.nv-loading-critical::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--nv-color-border);
+  border-top-color: var(--nv-color-primary);
+  border-radius: 50%;
+  animation: nv-spin 1s linear infinite;
+  z-index: 2;
+}
+
+/* Optimized Button States */
+.nv-btn-optimized {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-btn-optimized::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.nv-btn-optimized:hover::before {
+  left: 100%;
+}
+
+.nv-btn-optimized:active {
+  transform: scale(0.98) translateZ(0);
+}
+
+/* Optimized Card Hover Effects */
+.nv-card-optimized {
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nv-card-optimized:hover {
+  transform: translateY(-4px) translateZ(0);
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Optimized Form Controls */
+.nv-input-optimized {
+  will-change: border-color, box-shadow;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.nv-input-optimized:focus {
+  will-change: auto;
+}
+
+/* Optimized Modal */
+.nv-modal-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-modal-optimized.nv-active {
+  will-change: auto;
+}
+
+/* Optimized Dropdown */
+.nv-dropdown-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-dropdown-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Tooltip */
+.nv-tooltip-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-tooltip-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Progress Bar */
+.nv-progress-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-progress-bar-optimized {
+  will-change: width;
+  transition: width 0.3s ease;
+}
+
+/* Optimized Spinner */
+.nv-spinner-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+  animation: nv-spin 1s linear infinite;
+}
+
+/* Optimized Skeleton */
+.nv-skeleton-optimized {
+  will-change: background-position;
+  background: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 25%,
+    var(--nv-color-border) 50%,
+    var(--nv-color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: nv-skeleton-loading 1.5s infinite;
+}
+
+/* Optimized Carousel */
+.nv-carousel-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-carousel-item-optimized {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Optimized Accordion */
+.nv-accordion-optimized {
+  will-change: height;
+}
+
+.nv-accordion-content-optimized {
+  will-change: height, opacity;
+  transform: translateZ(0);
+}
+
+/* Optimized Tabs */
+.nv-tabs-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-tab-content-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+/* Optimized Table */
+.nv-table-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-table-row-optimized {
+  will-change: background-color;
+  transition: background-color 0.2s ease;
+}
+
+/* Optimized Navigation */
+.nv-nav-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-nav-item-optimized {
+  will-change: background-color, color;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+/* Optimized Breadcrumb */
+.nv-breadcrumb-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-breadcrumb-item-optimized {
+  will-change: color;
+  transition: color 0.2s ease;
+}
+
+/* Optimized Pagination */
+.nv-pagination-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nv-pagination-item-optimized {
+  will-change: background-color, color;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+/* Optimized Badge */
+.nv-badge-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 0.2s ease;
+}
+
+.nv-badge-optimized:hover {
+  transform: scale(1.05) translateZ(0);
+}
+
+/* Optimized Alert */
+.nv-alert-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-alert-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Toast */
+.nv-toast-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-toast-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Loading States */
+.nv-loading-optimized {
+  will-change: opacity;
+}
+
+.nv-loading-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Error States */
+.nv-error-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-error-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Success States */
+.nv-success-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-success-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Warning States */
+.nv-warning-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-warning-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Optimized Info States */
+.nv-info-optimized {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.nv-info-optimized.nv-show {
+  will-change: auto;
+}
+
+/* Performance Monitoring */
+.nv-perf-monitor {
+  /* Styles for performance monitoring elements */
+}
+
+.nv-perf-debug {
+  /* Styles for performance debug information */
+}
+
+/* Optimized Print Styles */
+@media print {
+  .nv-no-print {
+    display: none !important;
+  }
+  
+  .nv-print-break {
+    page-break-before: always;
+  }
+  
+  .nv-print-break-inside {
+    page-break-inside: avoid;
+  }
+  
+  .nv-print-optimized {
+    will-change: auto;
+    transform: none;
+  }
+}
+
+/* Optimized Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .nv-perf-animate,
+  .nv-gpu-accelerated,
+  .nv-transition-optimized {
+    will-change: auto;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Optimized High Contrast */
+@media (prefers-contrast: high) {
+  .nv-perf-animate,
+  .nv-gpu-accelerated,
+  .nv-transition-optimized {
+    will-change: auto;
+    transform: none;
+  }
+}
+
+/* Optimized Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .nv-perf-animate,
+  .nv-gpu-accelerated,
+  .nv-transition-optimized {
+    will-change: auto;
+    transform: none;
+  }
+}
+

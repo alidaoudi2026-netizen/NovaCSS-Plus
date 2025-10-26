@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCSS Plus - Universal Design System Platform</title>
+    <link rel="stylesheet" href="../build/nova.css">
+    <script src="../core/universal-adapter.js"></script>
+    <script src="../core/smart-utilities.js"></script>
+    <script src="../core/nova-plus-bootstrap.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nv-color-primary-rgb: 59, 130, 246;
+            --nv-color-secondary-rgb: 34, 197, 94;
+            --nv-color-success-rgb: 34, 197, 94;
+            --nv-color-warning-rgb: 251, 191, 36;
+            --nv-color-danger-rgb: 239, 68, 68;
+            --nv-color-info-rgb: 59, 130, 246;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: var(--nv-color-background);
+            color: var(--nv-color-text);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(34, 197, 94, 0.1) 50%, 
+                rgba(217, 70, 239, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: hero-rotate 30s linear infinite;
+        }
+        
+        @keyframes hero-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, 
+                var(--nv-color-primary) 0%, 
+                var(--nv-color-secondary) 50%, 
+                #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fade-in-up 1s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            color: var(--nv-color-text-muted);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fade-in-up 1s ease-out 0.2s both;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fade-in-up 1s ease-out 0.4s both;
+        }
+        
+        .badge {
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--nv-color-text);
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fade-in-up 1s ease-out 0.6s both;
+        }
+        
+        /* Feature Showcase */
+        .features {
+            padding: 8rem 0;
+            background: var(--nv-color-surface);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .feature-card {
+            background: var(--nv-color-background);
+            border: 2px solid var(--nv-color-border);
+            border-radius: 2rem;
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--nv-color-primary), 
+                var(--nv-color-secondary), 
+                #d946ef);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.25);
+            border-color: var(--nv-color-primary);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--nv-color-text);
+        }
+        
+        .feature-description {
+            font-size: 1.125rem;
+            color: var(--nv-color-text-muted);
+            line-height: 1.7;
+        }
+        
+        /* Theme Switcher */
+        .theme-switcher {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            background: var(--nv-color-surface);
+            border: 2px solid var(--nv-color-border);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+        
+        .theme-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--nv-color-text-muted);
+        }
+        
+        .theme-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .theme-btn {
+            padding: 0.75rem;
+            border: 2px solid var(--nv-color-border);
+            border-radius: 1rem;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--nv-color-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--nv-color-primary);
+            border-color: var(--nv-color-primary);
+            color: white;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 8rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, 
+                var(--nv-color-primary), 
+                var(--nv-color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--nv-color-text-muted);
+            line-height: 1.8;
+        }
+        
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-switcher {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NovaCSS Plus</h1>
+            <p class="hero-subtitle">
+                The universal CSS framework that unifies all front-end design systems. 
+                Faster prototyping, cleaner design, easier theming, and perfect framework compatibility.
+            </p>
+            
+            <div class="hero-badges">
+                <span class="badge">🚀 Faster Prototyping</span>
+                <span class="badge">🎨 Consistent Design</span>
+                <span class="badge">⚡ Runtime Theming</span>
+                <span class="badge">🔌 Universal Compatibility</span>
+                <span class="badge">🤖 AI-Powered</span>
+                <span class="badge">📱 Framework Agnostic</span>
+            </div>
+            
+            <div class="hero-actions">
+                <button class="nv-btn nv-btn-gradient nv-btn-lg nv-micro-bounce" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                    Get Started
+                </button>
+                <button class="nv-btn nv-btn-glass nv-btn-lg nv-micro-slide" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                    View Demo
+                </button>
+                <button class="nv-btn nv-btn-neu nv-btn-lg nv-micro-rotate" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                    Documentation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2 class="section-title">Why NovaCSS Plus?</h2>
+            <p class="section-subtitle">
+                A complete design system platform that works with any framework and delivers 
+                production-ready UI components with intelligent theming, smart utilities, 
+                and cutting-edge performance.
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧬</div>
+                <h3 class="feature-title">Universal Compatibility</h3>
+                <p class="feature-description">
+                    Works seamlessly with React, Vue, Svelte, Angular, Flutter, and vanilla JavaScript. 
+                    Auto-detects your framework and provides appropriate APIs.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">AI-Assisted Design</h3>
+                <p class="feature-description">
+                    Intelligent color generation, accessibility advisor, and auto theme creation. 
+                    Smart design tokens that adapt to your content.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3 class="feature-title">Smart Utilities</h3>
+                <p class="feature-description">
+                    Dynamic utility generation with intelligent syntax. Variable-aware utilities, 
+                    conditional styling, and container queries built-in.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Runtime Engine</h3>
+                <p class="feature-description">
+                    Modify themes and tokens at runtime without reload. Smooth transitions, 
+                    adaptive themes, and multi-layer token priority.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Visual & Motion</h3>
+                <p class="feature-description">
+                    Glassmorphism, neumorphism, GPU-accelerated animations, and scroll-linked 
+                    effects. Modern design trends built-in.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Smart Responsive</h3>
+                <p class="feature-description">
+                    Fluid typography with clamp(), container queries, and custom media tokens. 
+                    Responsive design that adapts intelligently.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3 class="feature-title">Powerful Tooling</h3>
+                <p class="feature-description">
+                    Complete CLI, visual playground, VS Code extension, Chrome DevTools integration, 
+                    and hot reload in development.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🧱</div>
+                <h3 class="feature-title">Component Blueprints</h3>
+                <p class="feature-description">
+                    JSON-based component definitions. Auto-generate markup, CSS, React, Vue, 
+                    and Flutter components from blueprints.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔌</div>
+                <h3 class="feature-title">Plugin Ecosystem</h3>
+                <p class="feature-description">
+                    NovaHub store with official and community plugins. Auto-dependencies, 
+                    dynamic loading, and marketplace integration.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌈</div>
+                <h3 class="feature-title">Next-Gen Themes</h3>
+                <p class="feature-description">
+                    Multi-layer token system with global, component, and user layers. 
+                    JSON schema validation and cross-platform theme sharing.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Performance Optimized</h3>
+                <p class="feature-description">
+                    Just-In-Time 2.0, incremental compilation, auto-purge, tree-shaking, 
+                    and GPU-accelerated rendering for lightning-fast performance.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3 class="feature-title">Security & Privacy</h3>
+                <p class="feature-description">
+                    CSP-friendly, scoped hash IDs, offline-first, GDPR-ready, and zero 
+                    external dependencies by default.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <div class="theme-title">Switch Theme</div>
+        <div class="theme-buttons">
+            <button class="theme-btn active" onclick="setTheme('light')" title="Light">☀️</button>
+            <button class="theme-btn" onclick="setTheme('dark')" title="Dark">🌙</button>
+            <button class="theme-btn" onclick="setTheme('glass')" title="Glass">🔮</button>
+            <button class="theme-btn" onclick="setTheme('material')" title="Material">📱</button>
+            <button class="theme-btn" onclick="setTheme('neon')" title="Neon">⚡</button>
+            <button class="theme-btn" onclick="setTheme('ai-light')" title="AI Light">🤖</button>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('nova-theme', themeName);
+            
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // If NovaTheme is available
+            if (window.NovaTheme) {
+                NovaTheme.setTheme(themeName);
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('nova-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Initialize Nova runtime if available
+        if (typeof Nova !== 'undefined') {
+            console.log('🚀 NovaCSS Plus Initialized!', {
+                version: '1.0.0',
+                framework: Nova.framework || 'vanilla',
+                features: [
+                    'Universal Compatibility',
+                    'Smart Utilities',
+                    'Runtime Engine',
+                    'AI Design System',
+                    'Container Queries',
+                    'Fluid Typography',
+                ]
+            });
+        }
+
+        // Demo interactive features
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate cards on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fade-in-up 0.6s ease-out';
+                        entry.target.style.opacity = '1';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

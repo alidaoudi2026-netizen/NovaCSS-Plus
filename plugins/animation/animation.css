@@ -1,0 +1,996 @@
+/*!
+ * NovaCSS Animation Plugin
+ * Advanced animation system with keyframes and effects
+ */
+
+/* Animation Base */
+.nv-animate {
+  animation-duration: 0.3s;
+  animation-timing-function: ease;
+  animation-delay: 0s;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+  animation-play-state: running;
+}
+
+/* Animation Keyframes */
+@keyframes nv-bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes nv-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes nv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nv-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes nv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nv-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nv-slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nv-slide-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nv-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nv-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nv-slide-out-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes nv-slide-out-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes nv-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes nv-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nv-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nv-zoom-out {
+  from {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nv-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes nv-wobble {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(-25%) rotate(-5deg);
+  }
+  30% {
+    transform: translateX(20%) rotate(3deg);
+  }
+  45% {
+    transform: translateX(-15%) rotate(-3deg);
+  }
+  60% {
+    transform: translateX(10%) rotate(2deg);
+  }
+  75% {
+    transform: translateX(-5%) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes nv-flash {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0;
+  }
+}
+
+@keyframes nv-rubber-band {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scaleX(1.25) scaleY(0.75);
+  }
+  40% {
+    transform: scaleX(0.75) scaleY(1.25);
+  }
+  50% {
+    transform: scaleX(1.15) scaleY(0.85);
+  }
+  65% {
+    transform: scaleX(0.95) scaleY(1.05);
+  }
+  75% {
+    transform: scaleX(1.05) scaleY(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nv-heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.3);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nv-jello {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  11.1% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+  22.2% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+  33.3% {
+    transform: scale3d(1.15, 0.85, 1);
+  }
+  44.4% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+  55.5% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+  66.6% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes nv-tada {
+  0% {
+    transform: scale(1);
+  }
+  10%, 20% {
+    transform: scale(0.9) rotate(-3deg);
+  }
+  30%, 50%, 70%, 90% {
+    transform: scale(1.1) rotate(3deg);
+  }
+  40%, 60%, 80% {
+    transform: scale(1.1) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes nv-swing {
+  20% {
+    transform: rotate(15deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes nv-flip {
+  0% {
+    transform: perspective(400px) rotateY(0);
+  }
+  40% {
+    transform: perspective(400px) rotateY(-90deg);
+  }
+  60% {
+    transform: perspective(400px) rotateY(-90deg);
+  }
+  100% {
+    transform: perspective(400px) rotateY(0);
+  }
+}
+
+@keyframes nv-flip-in-x {
+  0% {
+    transform: perspective(400px) rotateX(90deg);
+    opacity: 0;
+  }
+  40% {
+    transform: perspective(400px) rotateX(-20deg);
+  }
+  60% {
+    transform: perspective(400px) rotateX(10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: perspective(400px) rotateX(-5deg);
+  }
+  100% {
+    transform: perspective(400px) rotateX(0deg);
+  }
+}
+
+@keyframes nv-flip-in-y {
+  0% {
+    transform: perspective(400px) rotateY(90deg);
+    opacity: 0;
+  }
+  40% {
+    transform: perspective(400px) rotateY(-20deg);
+  }
+  60% {
+    transform: perspective(400px) rotateY(10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: perspective(400px) rotateY(-5deg);
+  }
+  100% {
+    transform: perspective(400px) rotateY(0deg);
+  }
+}
+
+@keyframes nv-light-speed-in {
+  0% {
+    transform: translateX(100%) skewX(-30deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-20%) skewX(30deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(0%) skewX(-15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0%) skewX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes nv-light-speed-out {
+  0% {
+    transform: translateX(0%) skewX(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) skewX(-30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nv-roll-in {
+  0% {
+    transform: translateX(-100%) rotate(-120deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes nv-roll-out {
+  0% {
+    transform: translateX(0px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+/* Animation Classes */
+.nv-animate-bounce {
+  animation-name: nv-bounce;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-animate-pulse {
+  animation-name: nv-pulse;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.nv-animate-spin {
+  animation-name: nv-spin;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.nv-animate-ping {
+  animation-name: nv-ping;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-animate-fade-in {
+  animation-name: nv-fade-in;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-fade-out {
+  animation-name: nv-fade-out;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-in-up {
+  animation-name: nv-slide-in-up;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-in-down {
+  animation-name: nv-slide-in-down;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-in-left {
+  animation-name: nv-slide-in-left;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-in-right {
+  animation-name: nv-slide-in-right;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-out-up {
+  animation-name: nv-slide-out-up;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-out-down {
+  animation-name: nv-slide-out-down;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-out-left {
+  animation-name: nv-slide-out-left;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-slide-out-right {
+  animation-name: nv-slide-out-right;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-zoom-in {
+  animation-name: nv-zoom-in;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-zoom-out {
+  animation-name: nv-zoom-out;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-shake {
+  animation-name: nv-shake;
+  animation-duration: 0.5s;
+}
+
+.nv-animate-wobble {
+  animation-name: nv-wobble;
+  animation-duration: 1s;
+}
+
+.nv-animate-flash {
+  animation-name: nv-flash;
+  animation-duration: 1s;
+}
+
+.nv-animate-rubber-band {
+  animation-name: nv-rubber-band;
+  animation-duration: 1s;
+}
+
+.nv-animate-heartbeat {
+  animation-name: nv-heartbeat;
+  animation-duration: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.nv-animate-jello {
+  animation-name: nv-jello;
+  animation-duration: 0.9s;
+}
+
+.nv-animate-tada {
+  animation-name: nv-tada;
+  animation-duration: 1s;
+}
+
+.nv-animate-swing {
+  animation-name: nv-swing;
+  animation-duration: 1s;
+}
+
+.nv-animate-flip {
+  animation-name: nv-flip;
+  animation-duration: 0.6s;
+}
+
+.nv-animate-flip-in-x {
+  animation-name: nv-flip-in-x;
+  animation-duration: 0.75s;
+}
+
+.nv-animate-flip-in-y {
+  animation-name: nv-flip-in-y;
+  animation-duration: 0.75s;
+}
+
+.nv-animate-light-speed-in {
+  animation-name: nv-light-speed-in;
+  animation-duration: 1s;
+}
+
+.nv-animate-light-speed-out {
+  animation-name: nv-light-speed-out;
+  animation-duration: 1s;
+}
+
+.nv-animate-roll-in {
+  animation-name: nv-roll-in;
+  animation-duration: 0.6s;
+}
+
+.nv-animate-roll-out {
+  animation-name: nv-roll-out;
+  animation-duration: 0.6s;
+}
+
+/* Animation Durations */
+.nv-animate-duration-75 {
+  animation-duration: 75ms;
+}
+
+.nv-animate-duration-100 {
+  animation-duration: 100ms;
+}
+
+.nv-animate-duration-150 {
+  animation-duration: 150ms;
+}
+
+.nv-animate-duration-200 {
+  animation-duration: 200ms;
+}
+
+.nv-animate-duration-300 {
+  animation-duration: 300ms;
+}
+
+.nv-animate-duration-500 {
+  animation-duration: 500ms;
+}
+
+.nv-animate-duration-700 {
+  animation-duration: 700ms;
+}
+
+.nv-animate-duration-1000 {
+  animation-duration: 1000ms;
+}
+
+/* Animation Delays */
+.nv-animate-delay-75 {
+  animation-delay: 75ms;
+}
+
+.nv-animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.nv-animate-delay-150 {
+  animation-delay: 150ms;
+}
+
+.nv-animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.nv-animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.nv-animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+.nv-animate-delay-700 {
+  animation-delay: 700ms;
+}
+
+.nv-animate-delay-1000 {
+  animation-delay: 1000ms;
+}
+
+/* Animation Iteration Count */
+.nv-animate-once {
+  animation-iteration-count: 1;
+}
+
+.nv-animate-twice {
+  animation-iteration-count: 2;
+}
+
+.nv-animate-thrice {
+  animation-iteration-count: 3;
+}
+
+.nv-animate-infinite {
+  animation-iteration-count: infinite;
+}
+
+/* Animation Fill Mode */
+.nv-animate-fill-none {
+  animation-fill-mode: none;
+}
+
+.nv-animate-fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.nv-animate-fill-backwards {
+  animation-fill-mode: backwards;
+}
+
+.nv-animate-fill-both {
+  animation-fill-mode: both;
+}
+
+/* Animation Direction */
+.nv-animate-normal {
+  animation-direction: normal;
+}
+
+.nv-animate-reverse {
+  animation-direction: reverse;
+}
+
+.nv-animate-alternate {
+  animation-direction: alternate;
+}
+
+.nv-animate-alternate-reverse {
+  animation-direction: alternate-reverse;
+}
+
+/* Animation Play State */
+.nv-animate-play {
+  animation-play-state: running;
+}
+
+.nv-animate-pause {
+  animation-play-state: paused;
+}
+
+/* Animation Timing Functions */
+.nv-animate-linear {
+  animation-timing-function: linear;
+}
+
+.nv-animate-ease {
+  animation-timing-function: ease;
+}
+
+.nv-animate-ease-in {
+  animation-timing-function: ease-in;
+}
+
+.nv-animate-ease-out {
+  animation-timing-function: ease-out;
+}
+
+.nv-animate-ease-in-out {
+  animation-timing-function: ease-in-out;
+}
+
+.nv-animate-cubic-bezier {
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Animations */
+.nv-hover-animate-bounce:hover {
+  animation-name: nv-bounce;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-hover-animate-pulse:hover {
+  animation-name: nv-pulse;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.nv-hover-animate-spin:hover {
+  animation-name: nv-spin;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.nv-hover-animate-ping:hover {
+  animation-name: nv-ping;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-hover-animate-shake:hover {
+  animation-name: nv-shake;
+  animation-duration: 0.5s;
+}
+
+.nv-hover-animate-wobble:hover {
+  animation-name: nv-wobble;
+  animation-duration: 1s;
+}
+
+.nv-hover-animate-flash:hover {
+  animation-name: nv-flash;
+  animation-duration: 1s;
+}
+
+.nv-hover-animate-rubber-band:hover {
+  animation-name: nv-rubber-band;
+  animation-duration: 1s;
+}
+
+.nv-hover-animate-heartbeat:hover {
+  animation-name: nv-heartbeat;
+  animation-duration: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.nv-hover-animate-jello:hover {
+  animation-name: nv-jello;
+  animation-duration: 0.9s;
+}
+
+.nv-hover-animate-tada:hover {
+  animation-name: nv-tada;
+  animation-duration: 1s;
+}
+
+.nv-hover-animate-swing:hover {
+  animation-name: nv-swing;
+  animation-duration: 1s;
+}
+
+.nv-hover-animate-flip:hover {
+  animation-name: nv-flip;
+  animation-duration: 0.6s;
+}
+
+/* Focus Animations */
+.nv-focus-animate-bounce:focus {
+  animation-name: nv-bounce;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-focus-animate-pulse:focus {
+  animation-name: nv-pulse;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.nv-focus-animate-spin:focus {
+  animation-name: nv-spin;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.nv-focus-animate-ping:focus {
+  animation-name: nv-ping;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-focus-animate-shake:focus {
+  animation-name: nv-shake;
+  animation-duration: 0.5s;
+}
+
+.nv-focus-animate-wobble:focus {
+  animation-name: nv-wobble;
+  animation-duration: 1s;
+}
+
+.nv-focus-animate-flash:focus {
+  animation-name: nv-flash;
+  animation-duration: 1s;
+}
+
+.nv-focus-animate-rubber-band:focus {
+  animation-name: nv-rubber-band;
+  animation-duration: 1s;
+}
+
+/* Active Animations */
+.nv-active-animate-bounce:active {
+  animation-name: nv-bounce;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-active-animate-pulse:active {
+  animation-name: nv-pulse;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.nv-active-animate-spin:active {
+  animation-name: nv-spin;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.nv-active-animate-ping:active {
+  animation-name: nv-ping;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.nv-active-animate-shake:active {
+  animation-name: nv-shake;
+  animation-duration: 0.5s;
+}
+
+.nv-active-animate-wobble:active {
+  animation-name: nv-wobble;
+  animation-duration: 1s;
+}
+
+.nv-active-animate-flash:active {
+  animation-name: nv-flash;
+  animation-duration: 1s;
+}
+
+.nv-active-animate-rubber-band:active {
+  animation-name: nv-rubber-band;
+  animation-duration: 1s;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .nv-animate,
+  .nv-animate-bounce,
+  .nv-animate-pulse,
+  .nv-animate-spin,
+  .nv-animate-ping,
+  .nv-animate-fade-in,
+  .nv-animate-fade-out,
+  .nv-animate-slide-in-up,
+  .nv-animate-slide-in-down,
+  .nv-animate-slide-in-left,
+  .nv-animate-slide-in-right,
+  .nv-animate-slide-out-up,
+  .nv-animate-slide-out-down,
+  .nv-animate-slide-out-left,
+  .nv-animate-slide-out-right,
+  .nv-animate-zoom-in,
+  .nv-animate-zoom-out,
+  .nv-animate-shake,
+  .nv-animate-wobble,
+  .nv-animate-flash,
+  .nv-animate-rubber-band,
+  .nv-animate-heartbeat,
+  .nv-animate-jello,
+  .nv-animate-tada,
+  .nv-animate-swing,
+  .nv-animate-flip,
+  .nv-animate-flip-in-x,
+  .nv-animate-flip-in-y,
+  .nv-animate-light-speed-in,
+  .nv-animate-light-speed-out,
+  .nv-animate-roll-in,
+  .nv-animate-roll-out,
+  .nv-hover-animate-bounce:hover,
+  .nv-hover-animate-pulse:hover,
+  .nv-hover-animate-spin:hover,
+  .nv-hover-animate-ping:hover,
+  .nv-hover-animate-shake:hover,
+  .nv-hover-animate-wobble:hover,
+  .nv-hover-animate-flash:hover,
+  .nv-hover-animate-rubber-band:hover,
+  .nv-hover-animate-heartbeat:hover,
+  .nv-hover-animate-jello:hover,
+  .nv-hover-animate-tada:hover,
+  .nv-hover-animate-swing:hover,
+  .nv-hover-animate-flip:hover,
+  .nv-focus-animate-bounce:focus,
+  .nv-focus-animate-pulse:focus,
+  .nv-focus-animate-spin:focus,
+  .nv-focus-animate-ping:focus,
+  .nv-focus-animate-shake:focus,
+  .nv-focus-animate-wobble:focus,
+  .nv-focus-animate-flash:focus,
+  .nv-focus-animate-rubber-band:focus,
+  .nv-active-animate-bounce:active,
+  .nv-active-animate-pulse:active,
+  .nv-active-animate-spin:active,
+  .nv-active-animate-ping:active,
+  .nv-active-animate-shake:active,
+  .nv-active-animate-wobble:active,
+  .nv-active-animate-flash:active,
+  .nv-active-animate-rubber-band:active {
+    animation: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .nv-animate,
+  .nv-animate-bounce,
+  .nv-animate-pulse,
+  .nv-animate-spin,
+  .nv-animate-ping,
+  .nv-animate-fade-in,
+  .nv-animate-fade-out,
+  .nv-animate-slide-in-up,
+  .nv-animate-slide-in-down,
+  .nv-animate-slide-in-left,
+  .nv-animate-slide-in-right,
+  .nv-animate-slide-out-up,
+  .nv-animate-slide-out-down,
+  .nv-animate-slide-out-left,
+  .nv-animate-slide-out-right,
+  .nv-animate-zoom-in,
+  .nv-animate-zoom-out,
+  .nv-animate-shake,
+  .nv-animate-wobble,
+  .nv-animate-flash,
+  .nv-animate-rubber-band,
+  .nv-animate-heartbeat,
+  .nv-animate-jello,
+  .nv-animate-tada,
+  .nv-animate-swing,
+  .nv-animate-flip,
+  .nv-animate-flip-in-x,
+  .nv-animate-flip-in-y,
+  .nv-animate-light-speed-in,
+  .nv-animate-light-speed-out,
+  .nv-animate-roll-in,
+  .nv-animate-roll-out {
+    animation: none;
+  }
+}
+

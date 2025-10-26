@@ -1,0 +1,314 @@
+/*!
+ * NovaCSS Light Theme
+ * Clean and modern light theme
+ */
+
+[data-theme="light"] {
+  /* Color System */
+  --nv-color-primary: #0066ff;
+  --nv-color-primary-hover: #0052cc;
+  --nv-color-primary-light: #3385ff;
+  --nv-color-primary-dark: #004db3;
+  
+  --nv-color-secondary: #00c48c;
+  --nv-color-secondary-hover: #00a073;
+  --nv-color-secondary-light: #33d0a0;
+  --nv-color-secondary-dark: #009966;
+  
+  --nv-color-success: #28a745;
+  --nv-color-success-hover: #218838;
+  --nv-color-warning: #ffc107;
+  --nv-color-warning-hover: #e0a800;
+  --nv-color-danger: #dc3545;
+  --nv-color-danger-hover: #c82333;
+  --nv-color-info: #17a2b8;
+  --nv-color-info-hover: #138496;
+  
+  --nv-color-background: #ffffff;
+  --nv-color-surface: #f8f9fa;
+  --nv-color-surface-hover: #e9ecef;
+  --nv-color-text: #212529;
+  --nv-color-text-muted: #6c757d;
+  --nv-color-text-light: #adb5bd;
+  --nv-color-border: #dee2e6;
+  --nv-color-border-light: #e9ecef;
+  
+  /* Shadows */
+  --nv-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --nv-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --nv-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --nv-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --nv-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --nv-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --nv-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  --nv-shadow-none: 0 0 #0000;
+  
+  /* Gradients */
+  --nv-gradient-primary: linear-gradient(135deg, #0066ff 0%, #00c48c 100%);
+  --nv-gradient-secondary: linear-gradient(135deg, #00c48c 0%, #28a745 100%);
+  --nv-gradient-sunset: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+  --nv-gradient-ocean: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  
+  /* Theme-specific styles */
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-color: var(--nv-color-background);
+  color: var(--nv-color-text);
+}
+
+[data-theme="light"] .card {
+  background-color: var(--nv-color-background);
+  border-color: var(--nv-color-border);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="light"] .card:hover {
+  box-shadow: var(--nv-shadow-md);
+}
+
+[data-theme="light"] .modal-content {
+  background-color: var(--nv-color-background);
+  border-color: var(--nv-color-border);
+  box-shadow: var(--nv-shadow-2xl);
+}
+
+[data-theme="light"] .alert {
+  background-color: var(--nv-color-background);
+  border-color: var(--nv-color-border);
+}
+
+[data-theme="light"] .form-input,
+[data-theme="light"] .form-textarea,
+[data-theme="light"] .form-select {
+  background-color: var(--nv-color-background);
+  border-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+[data-theme="light"] .form-input:focus,
+[data-theme="light"] .form-textarea:focus,
+[data-theme="light"] .form-select:focus {
+  border-color: var(--nv-color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+[data-theme="light"] .btn {
+  transition: all var(--nv-transition-fast);
+}
+
+[data-theme="light"] .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--nv-shadow-md);
+}
+
+[data-theme="light"] .btn:active {
+  transform: translateY(0);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="light"] .badge {
+  box-shadow: var(--nv-shadow-sm);
+}
+
+[data-theme="light"] .badge:hover {
+  box-shadow: var(--nv-shadow-md);
+}
+
+/* Light theme specific components */
+[data-theme="light"] .glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="light"] .glass-effect:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="light"] .neumorphic {
+  background: var(--nv-color-surface);
+  box-shadow: 
+    8px 8px 16px rgba(0, 0, 0, 0.1),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .neumorphic:hover {
+  box-shadow: 
+    12px 12px 24px rgba(0, 0, 0, 0.15),
+    -12px -12px 24px rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .neumorphic:active {
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.1),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Light theme animations */
+[data-theme="light"] .animate-glow {
+  animation: glow-light 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-light {
+  from {
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(0, 102, 255, 0.5);
+  }
+}
+
+/* Light theme scrollbars */
+[data-theme="light"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--nv-color-surface);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--nv-color-border);
+  border-radius: var(--nv-radius-sm);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--nv-color-text-muted);
+}
+
+/* Light theme focus styles */
+[data-theme="light"] :focus-visible {
+  outline: 2px solid var(--nv-color-primary);
+  outline-offset: 2px;
+}
+
+/* Light theme selection */
+[data-theme="light"] ::selection {
+  background-color: var(--nv-color-primary);
+  color: #ffffff;
+}
+
+/* Light theme code blocks */
+[data-theme="light"] code {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-danger);
+}
+
+[data-theme="light"] pre {
+  background-color: var(--nv-color-surface);
+  border: 1px solid var(--nv-color-border);
+}
+
+[data-theme="light"] pre code {
+  background: none;
+  color: var(--nv-color-text);
+}
+
+/* Light theme blockquotes */
+[data-theme="light"] blockquote {
+  border-left: 4px solid var(--nv-color-primary);
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+}
+
+/* Light theme tables */
+[data-theme="light"] table {
+  border-collapse: collapse;
+}
+
+[data-theme="light"] th,
+[data-theme="light"] td {
+  border-bottom: 1px solid var(--nv-color-border);
+}
+
+[data-theme="light"] th {
+  background-color: var(--nv-color-surface);
+  font-weight: var(--nv-font-weight-semibold);
+}
+
+/* Light theme forms */
+[data-theme="light"] .form-input:disabled,
+[data-theme="light"] .form-textarea:disabled,
+[data-theme="light"] .form-select:disabled {
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text-muted);
+  cursor: not-allowed;
+}
+
+[data-theme="light"] .form-input.error,
+[data-theme="light"] .form-textarea.error,
+[data-theme="light"] .form-select.error {
+  border-color: var(--nv-color-danger);
+}
+
+[data-theme="light"] .form-input.error:focus,
+[data-theme="light"] .form-textarea.error:focus,
+[data-theme="light"] .form-select.error:focus {
+  border-color: var(--nv-color-danger);
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+[data-theme="light"] .form-input.success,
+[data-theme="light"] .form-textarea.success,
+[data-theme="light"] .form-select.success {
+  border-color: var(--nv-color-success);
+}
+
+[data-theme="light"] .form-input.success:focus,
+[data-theme="light"] .form-textarea.success:focus,
+[data-theme="light"] .form-select.success:focus {
+  border-color: var(--nv-color-success);
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+/* Light theme loading states */
+[data-theme="light"] .loading {
+  background: linear-gradient(
+    90deg,
+    var(--nv-color-surface) 25%,
+    var(--nv-color-border-light) 50%,
+    var(--nv-color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Light theme transitions */
+[data-theme="light"] * {
+  transition: 
+    background-color var(--nv-transition-base),
+    border-color var(--nv-transition-base),
+    color var(--nv-transition-base),
+    box-shadow var(--nv-transition-base);
+}
+
+/* Light theme print styles */
+@media print {
+  [data-theme="light"] {
+    --nv-color-background: #ffffff;
+    --nv-color-text: #000000;
+    --nv-color-border: #000000;
+  }
+  
+  [data-theme="light"] .card,
+  [data-theme="light"] .modal-content,
+  [data-theme="light"] .alert {
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+

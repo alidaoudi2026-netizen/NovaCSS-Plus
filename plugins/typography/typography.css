@@ -1,0 +1,610 @@
+/*!
+ * NovaCSS Typography Plugin
+ * Advanced typography system with enhanced text styling
+ */
+
+/* Prose Styles */
+.nv-prose {
+  max-width: 65ch;
+  color: var(--nv-color-text);
+  line-height: 1.6;
+  font-size: var(--nv-font-size-base);
+  font-family: var(--nv-font-family-serif);
+}
+
+.nv-prose h1,
+.nv-prose h2,
+.nv-prose h3,
+.nv-prose h4,
+.nv-prose h5,
+.nv-prose h6 {
+  color: var(--nv-color-text);
+  font-weight: var(--nv-font-weight-semibold);
+  line-height: 1.25;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  font-family: var(--nv-font-family-sans);
+}
+
+.nv-prose h1 { font-size: 2.25em; }
+.nv-prose h2 { font-size: 1.875em; }
+.nv-prose h3 { font-size: 1.5em; }
+.nv-prose h4 { font-size: 1.25em; }
+.nv-prose h5 { font-size: 1.125em; }
+.nv-prose h6 { font-size: 1em; }
+
+.nv-prose p {
+  margin-bottom: 1.5em;
+  line-height: 1.7;
+}
+
+.nv-prose a {
+  color: var(--nv-color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: all var(--nv-transition-fast);
+}
+
+.nv-prose a:hover {
+  color: var(--nv-color-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+.nv-prose strong {
+  font-weight: var(--nv-font-weight-bold);
+  color: var(--nv-color-text);
+}
+
+.nv-prose em {
+  font-style: italic;
+  color: var(--nv-color-text-muted);
+}
+
+.nv-prose code {
+  font-family: var(--nv-font-family-mono);
+  font-size: 0.875em;
+  background-color: var(--nv-color-surface);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--nv-radius-sm);
+  color: var(--nv-color-danger);
+  border: 1px solid var(--nv-color-border);
+}
+
+.nv-prose pre {
+  font-family: var(--nv-font-family-mono);
+  background-color: var(--nv-color-surface);
+  padding: 1.5rem;
+  border-radius: var(--nv-radius-md);
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--nv-color-border);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+.nv-prose pre code {
+  background: none;
+  padding: 0;
+  color: var(--nv-color-text);
+  border: none;
+}
+
+.nv-prose blockquote {
+  border-left: 4px solid var(--nv-color-primary);
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--nv-color-text-muted);
+  background-color: var(--nv-color-surface);
+  padding: 1rem 1.5rem;
+  border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
+}
+
+.nv-prose ul,
+.nv-prose ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.nv-prose li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.nv-prose ul li {
+  list-style-type: disc;
+}
+
+.nv-prose ol li {
+  list-style-type: decimal;
+}
+
+.nv-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  border-radius: var(--nv-radius-md);
+  overflow: hidden;
+  box-shadow: var(--nv-shadow-sm);
+}
+
+.nv-prose th,
+.nv-prose td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--nv-color-border);
+}
+
+.nv-prose th {
+  font-weight: var(--nv-font-weight-semibold);
+  background-color: var(--nv-color-surface);
+  color: var(--nv-color-text);
+}
+
+.nv-prose tr:hover {
+  background-color: var(--nv-color-surface);
+}
+
+/* Text Gradients */
+.nv-text-gradient {
+  background: var(--nv-gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nv-text-gradient-secondary {
+  background: var(--nv-gradient-secondary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nv-text-gradient-sunset {
+  background: var(--nv-gradient-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nv-text-gradient-ocean {
+  background: var(--nv-gradient-ocean);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Text Shadows */
+.nv-text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nv-text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nv-text-shadow-xl {
+  text-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.nv-text-shadow-primary {
+  text-shadow: 0 2px 4px rgba(0, 102, 255, 0.3);
+}
+
+.nv-text-shadow-secondary {
+  text-shadow: 0 2px 4px rgba(0, 196, 140, 0.3);
+}
+
+.nv-text-shadow-success {
+  text-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.nv-text-shadow-warning {
+  text-shadow: 0 2px 4px rgba(255, 193, 7, 0.3);
+}
+
+.nv-text-shadow-danger {
+  text-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.nv-text-shadow-info {
+  text-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+}
+
+/* Text Outlines */
+.nv-text-outline {
+  -webkit-text-stroke: 1px var(--nv-color-text);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-primary {
+  -webkit-text-stroke: 1px var(--nv-color-primary);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-secondary {
+  -webkit-text-stroke: 1px var(--nv-color-secondary);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-success {
+  -webkit-text-stroke: 1px var(--nv-color-success);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-warning {
+  -webkit-text-stroke: 1px var(--nv-color-warning);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-danger {
+  -webkit-text-stroke: 1px var(--nv-color-danger);
+  -webkit-text-fill-color: transparent;
+}
+
+.nv-text-outline-info {
+  -webkit-text-stroke: 1px var(--nv-color-info);
+  -webkit-text-fill-color: transparent;
+}
+
+/* 3D Text Effects */
+.nv-text-3d {
+  text-shadow: 
+    0 1px 0 #ccc,
+    0 2px 0 #c9c9c9,
+    0 3px 0 #bbb,
+    0 4px 0 #b9b9b9,
+    0 5px 0 #aaa,
+    0 6px 1px rgba(0,0,0,.1),
+    0 0 5px rgba(0,0,0,.1),
+    0 1px 3px rgba(0,0,0,.3),
+    0 3px 5px rgba(0,0,0,.2),
+    0 5px 10px rgba(0,0,0,.25),
+    0 10px 10px rgba(0,0,0,.2),
+    0 20px 20px rgba(0,0,0,.15);
+}
+
+.nv-text-3d-primary {
+  text-shadow: 
+    0 1px 0 rgba(0, 102, 255, 0.8),
+    0 2px 0 rgba(0, 102, 255, 0.6),
+    0 3px 0 rgba(0, 102, 255, 0.4),
+    0 4px 0 rgba(0, 102, 255, 0.2),
+    0 5px 0 rgba(0, 102, 255, 0.1),
+    0 6px 1px rgba(0,0,0,.1),
+    0 0 5px rgba(0,0,0,.1),
+    0 1px 3px rgba(0,0,0,.3),
+    0 3px 5px rgba(0,0,0,.2),
+    0 5px 10px rgba(0,0,0,.25),
+    0 10px 10px rgba(0,0,0,.2),
+    0 20px 20px rgba(0,0,0,.15);
+}
+
+.nv-text-3d-secondary {
+  text-shadow: 
+    0 1px 0 rgba(0, 196, 140, 0.8),
+    0 2px 0 rgba(0, 196, 140, 0.6),
+    0 3px 0 rgba(0, 196, 140, 0.4),
+    0 4px 0 rgba(0, 196, 140, 0.2),
+    0 5px 0 rgba(0, 196, 140, 0.1),
+    0 6px 1px rgba(0,0,0,.1),
+    0 0 5px rgba(0,0,0,.1),
+    0 1px 3px rgba(0,0,0,.3),
+    0 3px 5px rgba(0,0,0,.2),
+    0 5px 10px rgba(0,0,0,.25),
+    0 10px 10px rgba(0,0,0,.2),
+    0 20px 20px rgba(0,0,0,.15);
+}
+
+/* Neon Text Effects */
+.nv-text-neon {
+  text-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 15px currentColor,
+    0 0 20px currentColor;
+}
+
+.nv-text-neon-primary {
+  color: var(--nv-color-primary);
+  text-shadow: 
+    0 0 5px var(--nv-color-primary),
+    0 0 10px var(--nv-color-primary),
+    0 0 15px var(--nv-color-primary),
+    0 0 20px var(--nv-color-primary);
+}
+
+.nv-text-neon-secondary {
+  color: var(--nv-color-secondary);
+  text-shadow: 
+    0 0 5px var(--nv-color-secondary),
+    0 0 10px var(--nv-color-secondary),
+    0 0 15px var(--nv-color-secondary),
+    0 0 20px var(--nv-color-secondary);
+}
+
+.nv-text-neon-success {
+  color: var(--nv-color-success);
+  text-shadow: 
+    0 0 5px var(--nv-color-success),
+    0 0 10px var(--nv-color-success),
+    0 0 15px var(--nv-color-success),
+    0 0 20px var(--nv-color-success);
+}
+
+.nv-text-neon-warning {
+  color: var(--nv-color-warning);
+  text-shadow: 
+    0 0 5px var(--nv-color-warning),
+    0 0 10px var(--nv-color-warning),
+    0 0 15px var(--nv-color-warning),
+    0 0 20px var(--nv-color-warning);
+}
+
+.nv-text-neon-danger {
+  color: var(--nv-color-danger);
+  text-shadow: 
+    0 0 5px var(--nv-color-danger),
+    0 0 10px var(--nv-color-danger),
+    0 0 15px var(--nv-color-danger),
+    0 0 20px var(--nv-color-danger);
+}
+
+.nv-text-neon-info {
+  color: var(--nv-color-info);
+  text-shadow: 
+    0 0 5px var(--nv-color-info),
+    0 0 10px var(--nv-color-info),
+    0 0 15px var(--nv-color-info),
+    0 0 20px var(--nv-color-info);
+}
+
+/* Holographic Text Effects */
+.nv-text-holographic {
+  background: linear-gradient(
+    45deg,
+    var(--nv-color-primary),
+    var(--nv-color-secondary),
+    var(--nv-color-info),
+    var(--nv-color-primary)
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: holographic-text 3s ease infinite;
+}
+
+@keyframes holographic-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Animated Text Effects */
+.nv-text-animated {
+  animation: text-animation 2s ease-in-out infinite alternate;
+}
+
+@keyframes text-animation {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.nv-text-animated-bounce {
+  animation: text-bounce 1s ease-in-out infinite;
+}
+
+@keyframes text-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.nv-text-animated-pulse {
+  animation: text-pulse 2s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.nv-text-animated-shake {
+  animation: text-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes text-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.nv-text-animated-wobble {
+  animation: text-wobble 1s ease-in-out infinite;
+}
+
+@keyframes text-wobble {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(-25%) rotate(-5deg);
+  }
+  30% {
+    transform: translateX(20%) rotate(3deg);
+  }
+  45% {
+    transform: translateX(-15%) rotate(-3deg);
+  }
+  60% {
+    transform: translateX(10%) rotate(2deg);
+  }
+  75% {
+    transform: translateX(-5%) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.nv-text-animated-flash {
+  animation: text-flash 1s ease-in-out infinite;
+}
+
+@keyframes text-flash {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0;
+  }
+}
+
+.nv-text-animated-rubber-band {
+  animation: text-rubber-band 1s ease-in-out infinite;
+}
+
+@keyframes text-rubber-band {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scaleX(1.25) scaleY(0.75);
+  }
+  40% {
+    transform: scaleX(0.75) scaleY(1.25);
+  }
+  50% {
+    transform: scaleX(1.15) scaleY(0.85);
+  }
+  65% {
+    transform: scaleX(0.95) scaleY(1.05);
+  }
+  75% {
+    transform: scaleX(1.05) scaleY(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 767px) {
+  .nv-prose {
+    font-size: var(--nv-font-size-sm);
+    line-height: 1.5;
+  }
+  
+  .nv-prose h1 { font-size: 1.875em; }
+  .nv-prose h2 { font-size: 1.5em; }
+  .nv-prose h3 { font-size: 1.25em; }
+  .nv-prose h4 { font-size: 1.125em; }
+  .nv-prose h5 { font-size: 1em; }
+  .nv-prose h6 { font-size: 0.875em; }
+  
+  .nv-text-shadow-lg {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+  
+  .nv-text-shadow-xl {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .nv-text-gradient,
+  .nv-text-gradient-secondary,
+  .nv-text-gradient-sunset,
+  .nv-text-gradient-ocean {
+    -webkit-text-fill-color: #000000;
+    color: #000000;
+  }
+  
+  .nv-text-shadow,
+  .nv-text-shadow-lg,
+  .nv-text-shadow-xl,
+  .nv-text-shadow-primary,
+  .nv-text-shadow-secondary,
+  .nv-text-shadow-success,
+  .nv-text-shadow-warning,
+  .nv-text-shadow-danger,
+  .nv-text-shadow-info {
+    text-shadow: none;
+  }
+  
+  .nv-text-outline,
+  .nv-text-outline-primary,
+  .nv-text-outline-secondary,
+  .nv-text-outline-success,
+  .nv-text-outline-warning,
+  .nv-text-outline-danger,
+  .nv-text-outline-info {
+    -webkit-text-stroke: none;
+    -webkit-text-fill-color: #000000;
+    color: #000000;
+  }
+  
+  .nv-text-3d,
+  .nv-text-3d-primary,
+  .nv-text-3d-secondary {
+    text-shadow: none;
+  }
+  
+  .nv-text-neon,
+  .nv-text-neon-primary,
+  .nv-text-neon-secondary,
+  .nv-text-neon-success,
+  .nv-text-neon-warning,
+  .nv-text-neon-danger,
+  .nv-text-neon-info {
+    text-shadow: none;
+  }
+  
+  .nv-text-holographic {
+    -webkit-text-fill-color: #000000;
+    color: #000000;
+  }
+  
+  .nv-text-animated,
+  .nv-text-animated-bounce,
+  .nv-text-animated-pulse,
+  .nv-text-animated-shake,
+  .nv-text-animated-wobble,
+  .nv-text-animated-flash,
+  .nv-text-animated-rubber-band {
+    animation: none;
+  }
+}
+

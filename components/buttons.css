@@ -1,0 +1,581 @@
+/*!
+ * NovaCSS Buttons
+ * Beautiful button components with multiple variants
+ */
+
+/* Button Base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nv-spacing-sm) var(--nv-spacing-md);
+  font-size: var(--nv-font-size-base);
+  font-weight: var(--nv-font-weight-medium);
+  line-height: var(--nv-line-height-normal);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: var(--nv-radius-md);
+  transition: all var(--nv-transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Button Sizes */
+.btn-sm {
+  padding: var(--nv-spacing-xs) var(--nv-spacing-sm);
+  font-size: var(--nv-font-size-sm);
+}
+
+.btn-lg {
+  padding: var(--nv-spacing-md) var(--nv-spacing-lg);
+  font-size: var(--nv-font-size-lg);
+}
+
+.btn-xl {
+  padding: var(--nv-spacing-lg) var(--nv-spacing-xl);
+  font-size: var(--nv-font-size-xl);
+}
+
+/* Button Variants */
+.btn-primary {
+  background-color: var(--nv-color-primary);
+  border-color: var(--nv-color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--nv-color-primary-hover);
+  border-color: var(--nv-color-primary-hover);
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  background-color: var(--nv-color-primary-dark);
+  border-color: var(--nv-color-primary-dark);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--nv-color-secondary);
+  border-color: var(--nv-color-secondary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--nv-color-secondary-hover);
+  border-color: var(--nv-color-secondary-hover);
+  color: #ffffff;
+}
+
+.btn-secondary:active {
+  background-color: var(--nv-color-secondary-dark);
+  border-color: var(--nv-color-secondary-dark);
+  color: #ffffff;
+}
+
+.btn-success {
+  background-color: var(--nv-color-success);
+  border-color: var(--nv-color-success);
+  color: #ffffff;
+}
+
+.btn-success:hover {
+  background-color: var(--nv-color-success-hover);
+  border-color: var(--nv-color-success-hover);
+  color: #ffffff;
+}
+
+.btn-warning {
+  background-color: var(--nv-color-warning);
+  border-color: var(--nv-color-warning);
+  color: #000000;
+}
+
+.btn-warning:hover {
+  background-color: var(--nv-color-warning-hover);
+  border-color: var(--nv-color-warning-hover);
+  color: #000000;
+}
+
+.btn-danger {
+  background-color: var(--nv-color-danger);
+  border-color: var(--nv-color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--nv-color-danger-hover);
+  border-color: var(--nv-color-danger-hover);
+  color: #ffffff;
+}
+
+.btn-info {
+  background-color: var(--nv-color-info);
+  border-color: var(--nv-color-info);
+  color: #ffffff;
+}
+
+.btn-info:hover {
+  background-color: var(--nv-color-info-hover);
+  border-color: var(--nv-color-info-hover);
+  color: #ffffff;
+}
+
+.btn-light {
+  background-color: var(--nv-color-surface);
+  border-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.btn-light:hover {
+  background-color: var(--nv-color-surface-hover);
+  border-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.btn-dark {
+  background-color: var(--nv-color-text);
+  border-color: var(--nv-color-text);
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background-color: var(--nv-color-text-muted);
+  border-color: var(--nv-color-text-muted);
+  color: #ffffff;
+}
+
+/* Outline Buttons */
+.btn-outline-primary {
+  background-color: transparent;
+  border-color: var(--nv-color-primary);
+  color: var(--nv-color-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--nv-color-primary);
+  border-color: var(--nv-color-primary);
+  color: #ffffff;
+}
+
+.btn-outline-secondary {
+  background-color: transparent;
+  border-color: var(--nv-color-secondary);
+  color: var(--nv-color-secondary);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--nv-color-secondary);
+  border-color: var(--nv-color-secondary);
+  color: #ffffff;
+}
+
+.btn-outline-success {
+  background-color: transparent;
+  border-color: var(--nv-color-success);
+  color: var(--nv-color-success);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--nv-color-success);
+  border-color: var(--nv-color-success);
+  color: #ffffff;
+}
+
+.btn-outline-warning {
+  background-color: transparent;
+  border-color: var(--nv-color-warning);
+  color: var(--nv-color-warning);
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--nv-color-warning);
+  border-color: var(--nv-color-warning);
+  color: #000000;
+}
+
+.btn-outline-danger {
+  background-color: transparent;
+  border-color: var(--nv-color-danger);
+  color: var(--nv-color-danger);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--nv-color-danger);
+  border-color: var(--nv-color-danger);
+  color: #ffffff;
+}
+
+.btn-outline-info {
+  background-color: transparent;
+  border-color: var(--nv-color-info);
+  color: var(--nv-color-info);
+}
+
+.btn-outline-info:hover {
+  background-color: var(--nv-color-info);
+  border-color: var(--nv-color-info);
+  color: #ffffff;
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  border-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--nv-color-surface);
+  border-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  border-color: var(--nv-color-text);
+  color: var(--nv-color-text);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--nv-color-text);
+  border-color: var(--nv-color-text);
+  color: #ffffff;
+}
+
+/* Ghost Buttons */
+.btn-ghost-primary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-primary);
+}
+
+.btn-ghost-primary:hover {
+  background-color: rgba(0, 102, 255, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-primary);
+}
+
+.btn-ghost-secondary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-secondary);
+}
+
+.btn-ghost-secondary:hover {
+  background-color: rgba(0, 196, 140, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-secondary);
+}
+
+.btn-ghost-success {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-success);
+}
+
+.btn-ghost-success:hover {
+  background-color: rgba(40, 167, 69, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-success);
+}
+
+.btn-ghost-warning {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-warning);
+}
+
+.btn-ghost-warning:hover {
+  background-color: rgba(255, 193, 7, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-warning);
+}
+
+.btn-ghost-danger {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-danger);
+}
+
+.btn-ghost-danger:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-danger);
+}
+
+.btn-ghost-info {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nv-color-info);
+}
+
+.btn-ghost-info:hover {
+  background-color: rgba(23, 162, 184, 0.1);
+  border-color: transparent;
+  color: var(--nv-color-info);
+}
+
+/* Button States */
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.btn-loading.btn-primary::after {
+  border-top-color: #ffffff;
+}
+
+.btn-loading.btn-secondary::after {
+  border-top-color: #ffffff;
+}
+
+.btn-loading.btn-success::after {
+  border-top-color: #ffffff;
+}
+
+.btn-loading.btn-warning::after {
+  border-top-color: #000000;
+}
+
+.btn-loading.btn-danger::after {
+  border-top-color: #ffffff;
+}
+
+.btn-loading.btn-info::after {
+  border-top-color: #ffffff;
+}
+
+.btn-loading.btn-light::after {
+  border-top-color: var(--nv-color-text);
+}
+
+.btn-loading.btn-dark::after {
+  border-top-color: #ffffff;
+}
+
+/* Button Groups */
+.btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.btn-group .btn {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.btn-group .btn:not(:first-child) {
+  margin-left: -1px;
+}
+
+.btn-group .btn:not(:last-child):not(.dropdown-toggle) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-group .btn:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group .btn:focus {
+  z-index: 1;
+}
+
+.btn-group .btn:hover {
+  z-index: 1;
+}
+
+.btn-group .btn:active {
+  z-index: 1;
+}
+
+.btn-group .btn:focus:not(:focus-visible) {
+  z-index: 0;
+}
+
+/* Button Toolbar */
+.btn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.btn-toolbar .btn-group {
+  margin-right: var(--nv-spacing-sm);
+}
+
+.btn-toolbar .btn-group:last-child {
+  margin-right: 0;
+}
+
+/* Button Block */
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-block + .btn-block {
+  margin-top: var(--nv-spacing-sm);
+}
+
+/* Button Icons */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.btn-icon.btn-sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.btn-icon.btn-lg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.btn-icon.btn-xl {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+/* Button with Icon */
+.btn .btn-icon {
+  margin-right: var(--nv-spacing-xs);
+}
+
+.btn .btn-icon:last-child {
+  margin-right: 0;
+  margin-left: var(--nv-spacing-xs);
+}
+
+.btn .btn-icon:only-child {
+  margin: 0;
+}
+
+/* Floating Action Button */
+.btn-fab {
+  position: fixed;
+  bottom: var(--nv-spacing-lg);
+  right: var(--nv-spacing-lg);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  box-shadow: var(--nv-shadow-lg);
+  z-index: var(--nv-z-fixed);
+}
+
+.btn-fab:hover {
+  box-shadow: var(--nv-shadow-xl);
+}
+
+.btn-fab.btn-sm {
+  width: 3rem;
+  height: 3rem;
+}
+
+.btn-fab.btn-lg {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* Button Animations */
+.btn-animate-bounce:hover {
+  animation: bounce 1s infinite;
+}
+
+.btn-animate-pulse:hover {
+  animation: pulse 2s infinite;
+}
+
+.btn-animate-shake:hover {
+  animation: shake 0.5s ease-in-out;
+}
+
+.btn-animate-wobble:hover {
+  animation: wobble 1s ease-in-out;
+}
+
+/* Button Ripple Effect */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-ripple:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Responsive Buttons */
+@media (max-width: 767px) {
+  .btn-responsive {
+    width: 100%;
+    margin-bottom: var(--nv-spacing-sm);
+  }
+  
+  .btn-group-responsive {
+    flex-direction: column;
+  }
+  
+  .btn-group-responsive .btn {
+    margin-left: 0;
+    margin-bottom: var(--nv-spacing-xs);
+    border-radius: var(--nv-radius-md);
+  }
+  
+  .btn-group-responsive .btn:last-child {
+    margin-bottom: 0;
+  }
+}
+

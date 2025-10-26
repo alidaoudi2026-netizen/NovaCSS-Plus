@@ -1,0 +1,54 @@
+{
+  "compiler": {
+    "usePostCSS": true,
+    "useSass": false,
+    "autoprefixer": true,
+    "cssnano": true,
+    "minify": true,
+    "sourcemaps": false,
+    "watch": true
+  },
+  "output": {
+    "dir": "./build",
+    "filename": "nova",
+    "hashOutput": true,
+    "splitThemes": true,
+    "generateRTL": true,
+    "formats": ["css", "min.css"]
+  },
+  "optimization": {
+    "treeShaking": true,
+    "purgeCSS": true,
+    "criticalCSS": true,
+    "lazyLoad": true,
+    "preload": true,
+    "compress": true
+  },
+  "features": {
+    "containerQueries": true,
+    "cssNesting": true,
+    "customProperties": true,
+    "cssGrid": true,
+    "flexbox": true,
+    "animations": true,
+    "transitions": true,
+    "transforms": true,
+    "filters": true,
+    "backdrop": true,
+    "scroll": true,
+    "print": true,
+    "rtl": true
+  },
+  "plugins": {
+    "enabled": ["typography", "glass", "animation"],
+    "autoLoad": true,
+    "hotReload": true
+  },
+  "development": {
+    "hotReload": true,
+    "livePreview": true,
+    "errorReporting": true,
+    "performanceMetrics": true
+  }
+}
+

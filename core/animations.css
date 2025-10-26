@@ -1,0 +1,540 @@
+/*!
+ * NovaCSS Animations
+ * Smooth animations and transitions
+ */
+
+/* Transition Classes */
+.transition-none { transition: none; }
+.transition-all { transition: all var(--nv-transition-base); }
+.transition-colors { transition: color var(--nv-transition-base), background-color var(--nv-transition-base), border-color var(--nv-transition-base); }
+.transition-opacity { transition: opacity var(--nv-transition-base); }
+.transition-shadow { transition: box-shadow var(--nv-transition-base); }
+.transition-transform { transition: transform var(--nv-transition-base); }
+
+/* Duration */
+.duration-75 { transition-duration: 75ms; }
+.duration-100 { transition-duration: 100ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+.duration-500 { transition-duration: 500ms; }
+.duration-700 { transition-duration: 700ms; }
+.duration-1000 { transition-duration: 1000ms; }
+
+/* Timing Function */
+.ease-linear { transition-timing-function: linear; }
+.ease-in { transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.ease-in-out { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Delay */
+.delay-75 { transition-delay: 75ms; }
+.delay-100 { transition-delay: 100ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-700 { transition-delay: 700ms; }
+.delay-1000 { transition-delay: 1000ms; }
+
+/* Transform */
+.transform { transform: translateX(var(--tw-translate-x, 0)) translateY(var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1)); }
+.transform-gpu { transform: translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), 0) rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1)); }
+.transform-none { transform: none; }
+
+/* Translate */
+.translate-x-0 { --tw-translate-x: 0px; }
+.translate-x-1 { --tw-translate-x: 0.25rem; }
+.translate-x-2 { --tw-translate-x: 0.5rem; }
+.translate-x-3 { --tw-translate-x: 0.75rem; }
+.translate-x-4 { --tw-translate-x: 1rem; }
+.translate-x-5 { --tw-translate-x: 1.25rem; }
+.translate-x-6 { --tw-translate-x: 1.5rem; }
+.translate-x-8 { --tw-translate-x: 2rem; }
+.translate-x-10 { --tw-translate-x: 2.5rem; }
+.translate-x-12 { --tw-translate-x: 3rem; }
+.translate-x-16 { --tw-translate-x: 4rem; }
+.translate-x-20 { --tw-translate-x: 5rem; }
+.translate-x-24 { --tw-translate-x: 6rem; }
+.translate-x-32 { --tw-translate-x: 8rem; }
+.translate-x-40 { --tw-translate-x: 10rem; }
+.translate-x-48 { --tw-translate-x: 12rem; }
+.translate-x-56 { --tw-translate-x: 14rem; }
+.translate-x-64 { --tw-translate-x: 16rem; }
+.translate-x-px { --tw-translate-x: 1px; }
+.translate-x-0\.5 { --tw-translate-x: 0.125rem; }
+.translate-x-1\.5 { --tw-translate-x: 0.375rem; }
+.translate-x-2\.5 { --tw-translate-x: 0.625rem; }
+.translate-x-3\.5 { --tw-translate-x: 0.875rem; }
+.translate-x-1\/2 { --tw-translate-x: 50%; }
+.translate-x-1\/3 { --tw-translate-x: 33.333333%; }
+.translate-x-2\/3 { --tw-translate-x: 66.666667%; }
+.translate-x-1\/4 { --tw-translate-x: 25%; }
+.translate-x-2\/4 { --tw-translate-x: 50%; }
+.translate-x-3\/4 { --tw-translate-x: 75%; }
+.translate-x-full { --tw-translate-x: 100%; }
+
+.translate-y-0 { --tw-translate-y: 0px; }
+.translate-y-1 { --tw-translate-y: 0.25rem; }
+.translate-y-2 { --tw-translate-y: 0.5rem; }
+.translate-y-3 { --tw-translate-y: 0.75rem; }
+.translate-y-4 { --tw-translate-y: 1rem; }
+.translate-y-5 { --tw-translate-y: 1.25rem; }
+.translate-y-6 { --tw-translate-y: 1.5rem; }
+.translate-y-8 { --tw-translate-y: 2rem; }
+.translate-y-10 { --tw-translate-y: 2.5rem; }
+.translate-y-12 { --tw-translate-y: 3rem; }
+.translate-y-16 { --tw-translate-y: 4rem; }
+.translate-y-20 { --tw-translate-y: 5rem; }
+.translate-y-24 { --tw-translate-y: 6rem; }
+.translate-y-32 { --tw-translate-y: 8rem; }
+.translate-y-40 { --tw-translate-y: 10rem; }
+.translate-y-48 { --tw-translate-y: 12rem; }
+.translate-y-56 { --tw-translate-y: 14rem; }
+.translate-y-64 { --tw-translate-y: 16rem; }
+.translate-y-px { --tw-translate-y: 1px; }
+.translate-y-0\.5 { --tw-translate-y: 0.125rem; }
+.translate-y-1\.5 { --tw-translate-y: 0.375rem; }
+.translate-y-2\.5 { --tw-translate-y: 0.625rem; }
+.translate-y-3\.5 { --tw-translate-y: 0.875rem; }
+.translate-y-1\/2 { --tw-translate-y: 50%; }
+.translate-y-1\/3 { --tw-translate-y: 33.333333%; }
+.translate-y-2\/3 { --tw-translate-y: 66.666667%; }
+.translate-y-1\/4 { --tw-translate-y: 25%; }
+.translate-y-2\/4 { --tw-translate-y: 50%; }
+.translate-y-3\/4 { --tw-translate-y: 75%; }
+.translate-y-full { --tw-translate-y: 100%; }
+
+/* Rotate */
+.rotate-0 { --tw-rotate: 0deg; }
+.rotate-1 { --tw-rotate: 1deg; }
+.rotate-2 { --tw-rotate: 2deg; }
+.rotate-3 { --tw-rotate: 3deg; }
+.rotate-6 { --tw-rotate: 6deg; }
+.rotate-12 { --tw-rotate: 12deg; }
+.rotate-45 { --tw-rotate: 45deg; }
+.rotate-90 { --tw-rotate: 90deg; }
+.rotate-180 { --tw-rotate: 180deg; }
+.-rotate-180 { --tw-rotate: -180deg; }
+.-rotate-90 { --tw-rotate: -90deg; }
+.-rotate-45 { --tw-rotate: -45deg; }
+.-rotate-12 { --tw-rotate: -12deg; }
+.-rotate-6 { --tw-rotate: -6deg; }
+.-rotate-3 { --tw-rotate: -3deg; }
+.-rotate-2 { --tw-rotate: -2deg; }
+.-rotate-1 { --tw-rotate: -1deg; }
+
+/* Scale */
+.scale-0 { --tw-scale-x: 0; --tw-scale-y: 0; }
+.scale-50 { --tw-scale-x: .5; --tw-scale-y: .5; }
+.scale-75 { --tw-scale-x: .75; --tw-scale-y: .75; }
+.scale-90 { --tw-scale-x: .9; --tw-scale-y: .9; }
+.scale-95 { --tw-scale-x: .95; --tw-scale-y: .95; }
+.scale-100 { --tw-scale-x: 1; --tw-scale-y: 1; }
+.scale-105 { --tw-scale-x: 1.05; --tw-scale-y: 1.05; }
+.scale-110 { --tw-scale-x: 1.1; --tw-scale-y: 1.1; }
+.scale-125 { --tw-scale-x: 1.25; --tw-scale-y: 1.25; }
+.scale-150 { --tw-scale-x: 1.5; --tw-scale-y: 1.5; }
+
+.scale-x-0 { --tw-scale-x: 0; }
+.scale-x-50 { --tw-scale-x: .5; }
+.scale-x-75 { --tw-scale-x: .75; }
+.scale-x-90 { --tw-scale-x: .9; }
+.scale-x-95 { --tw-scale-x: .95; }
+.scale-x-100 { --tw-scale-x: 1; }
+.scale-x-105 { --tw-scale-x: 1.05; }
+.scale-x-110 { --tw-scale-x: 1.1; }
+.scale-x-125 { --tw-scale-x: 1.25; }
+.scale-x-150 { --tw-scale-x: 1.5; }
+
+.scale-y-0 { --tw-scale-y: 0; }
+.scale-y-50 { --tw-scale-y: .5; }
+.scale-y-75 { --tw-scale-y: .75; }
+.scale-y-90 { --tw-scale-y: .9; }
+.scale-y-95 { --tw-scale-y: .95; }
+.scale-y-100 { --tw-scale-y: 1; }
+.scale-y-105 { --tw-scale-y: 1.05; }
+.scale-y-110 { --tw-scale-y: 1.1; }
+.scale-y-125 { --tw-scale-y: 1.25; }
+.scale-y-150 { --tw-scale-y: 1.5; }
+
+/* Skew */
+.skew-x-0 { --tw-skew-x: 0deg; }
+.skew-x-1 { --tw-skew-x: 1deg; }
+.skew-x-2 { --tw-skew-x: 2deg; }
+.skew-x-3 { --tw-skew-x: 3deg; }
+.skew-x-6 { --tw-skew-x: 6deg; }
+.skew-x-12 { --tw-skew-x: 12deg; }
+.-skew-x-12 { --tw-skew-x: -12deg; }
+.-skew-x-6 { --tw-skew-x: -6deg; }
+.-skew-x-3 { --tw-skew-x: -3deg; }
+.-skew-x-2 { --tw-skew-x: -2deg; }
+.-skew-x-1 { --tw-skew-x: -1deg; }
+
+.skew-y-0 { --tw-skew-y: 0deg; }
+.skew-y-1 { --tw-skew-y: 1deg; }
+.skew-y-2 { --tw-skew-y: 2deg; }
+.skew-y-3 { --tw-skew-y: 3deg; }
+.skew-y-6 { --tw-skew-y: 6deg; }
+.skew-y-12 { --tw-skew-y: 12deg; }
+.-skew-y-12 { --tw-skew-y: -12deg; }
+.-skew-y-6 { --tw-skew-y: -6deg; }
+.-skew-y-3 { --tw-skew-y: -3deg; }
+.-skew-y-2 { --tw-skew-y: -2deg; }
+.-skew-y-1 { --tw-skew-y: -1deg; }
+
+/* Transform Origin */
+.origin-center { transform-origin: center; }
+.origin-top { transform-origin: top; }
+.origin-top-right { transform-origin: top right; }
+.origin-right { transform-origin: right; }
+.origin-bottom-right { transform-origin: bottom right; }
+.origin-bottom { transform-origin: bottom; }
+.origin-bottom-left { transform-origin: bottom left; }
+.origin-left { transform-origin: left; }
+.origin-top-left { transform-origin: top left; }
+
+/* Animation Keyframes */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .5;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8,0,1,1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0,0,0.2,1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes wobble {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(-25%) rotate(-5deg);
+  }
+  30% {
+    transform: translateX(20%) rotate(3deg);
+  }
+  45% {
+    transform: translateX(-15%) rotate(-3deg);
+  }
+  60% {
+    transform: translateX(10%) rotate(2deg);
+  }
+  75% {
+    transform: translateX(-5%) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes flash {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0;
+  }
+}
+
+@keyframes rubberBand {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scaleX(1.25) scaleY(0.75);
+  }
+  40% {
+    transform: scaleX(0.75) scaleY(1.25);
+  }
+  50% {
+    transform: scaleX(1.15) scaleY(0.85);
+  }
+  65% {
+    transform: scaleX(0.95) scaleY(1.05);
+  }
+  75% {
+    transform: scaleX(1.05) scaleY(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animation Classes */
+.animate-none { animation: none; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.animate-bounce { animation: bounce 1s infinite; }
+.animate-fadeIn { animation: fadeIn 0.5s ease-in-out; }
+.animate-fadeOut { animation: fadeOut 0.5s ease-in-out; }
+.animate-slideInUp { animation: slideInUp 0.5s ease-out; }
+.animate-slideInDown { animation: slideInDown 0.5s ease-out; }
+.animate-slideInLeft { animation: slideInLeft 0.5s ease-out; }
+.animate-slideInRight { animation: slideInRight 0.5s ease-out; }
+.animate-slideOutUp { animation: slideOutUp 0.5s ease-in; }
+.animate-slideOutDown { animation: slideOutDown 0.5s ease-in; }
+.animate-slideOutLeft { animation: slideOutLeft 0.5s ease-in; }
+.animate-slideOutRight { animation: slideOutRight 0.5s ease-in; }
+.animate-zoomIn { animation: zoomIn 0.5s ease-out; }
+.animate-zoomOut { animation: zoomOut 0.5s ease-in; }
+.animate-shake { animation: shake 0.5s ease-in-out; }
+.animate-wobble { animation: wobble 1s ease-in-out; }
+.animate-flash { animation: flash 1s ease-in-out; }
+.animate-rubberBand { animation: rubberBand 1s ease-in-out; }
+
+/* Animation Duration */
+.animate-duration-75 { animation-duration: 75ms; }
+.animate-duration-100 { animation-duration: 100ms; }
+.animate-duration-150 { animation-duration: 150ms; }
+.animate-duration-200 { animation-duration: 200ms; }
+.animate-duration-300 { animation-duration: 300ms; }
+.animate-duration-500 { animation-duration: 500ms; }
+.animate-duration-700 { animation-duration: 700ms; }
+.animate-duration-1000 { animation-duration: 1000ms; }
+
+/* Animation Delay */
+.animate-delay-75 { animation-delay: 75ms; }
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-150 { animation-delay: 150ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-1000 { animation-delay: 1000ms; }
+
+/* Animation Iteration Count */
+.animate-once { animation-iteration-count: 1; }
+.animate-twice { animation-iteration-count: 2; }
+.animate-thrice { animation-iteration-count: 3; }
+.animate-infinite { animation-iteration-count: infinite; }
+
+/* Animation Fill Mode */
+.animate-fill-none { animation-fill-mode: none; }
+.animate-fill-forwards { animation-fill-mode: forwards; }
+.animate-fill-backwards { animation-fill-mode: backwards; }
+.animate-fill-both { animation-fill-mode: both; }
+
+/* Animation Direction */
+.animate-normal { animation-direction: normal; }
+.animate-reverse { animation-direction: reverse; }
+.animate-alternate { animation-direction: alternate; }
+.animate-alternate-reverse { animation-direction: alternate-reverse; }
+
+/* Animation Play State */
+.animate-play { animation-play-state: running; }
+.animate-pause { animation-play-state: paused; }
+
+/* Hover Animations */
+.hover\:animate-pulse:hover { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.hover\:animate-bounce:hover { animation: bounce 1s infinite; }
+.hover\:animate-spin:hover { animation: spin 1s linear infinite; }
+.hover\:animate-ping:hover { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.hover\:animate-shake:hover { animation: shake 0.5s ease-in-out; }
+.hover\:animate-wobble:hover { animation: wobble 1s ease-in-out; }
+.hover\:animate-flash:hover { animation: flash 1s ease-in-out; }
+.hover\:animate-rubberBand:hover { animation: rubberBand 1s ease-in-out; }
+
+/* Focus Animations */
+.focus\:animate-pulse:focus { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.focus\:animate-bounce:focus { animation: bounce 1s infinite; }
+.focus\:animate-spin:focus { animation: spin 1s linear infinite; }
+.focus\:animate-ping:focus { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.focus\:animate-shake:focus { animation: shake 0.5s ease-in-out; }
+.focus\:animate-wobble:focus { animation: wobble 1s ease-in-out; }
+.focus\:animate-flash:focus { animation: flash 1s ease-in-out; }
+.focus\:animate-rubberBand:focus { animation: rubberBand 1s ease-in-out; }
+
+/* Active Animations */
+.active\:animate-pulse:active { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.active\:animate-bounce:active { animation: bounce 1s infinite; }
+.active\:animate-spin:active { animation: spin 1s linear infinite; }
+.active\:animate-ping:active { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.active\:animate-shake:active { animation: shake 0.5s ease-in-out; }
+.active\:animate-wobble:active { animation: wobble 1s ease-in-out; }
+.active\:animate-flash:active { animation: flash 1s ease-in-out; }
+.active\:animate-rubberBand:active { animation: rubberBand 1s ease-in-out; }
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-none,
+  .animate-spin,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-fadeIn,
+  .animate-fadeOut,
+  .animate-slideInUp,
+  .animate-slideInDown,
+  .animate-slideInLeft,
+  .animate-slideInRight,
+  .animate-slideOutUp,
+  .animate-slideOutDown,
+  .animate-slideOutLeft,
+  .animate-slideOutRight,
+  .animate-zoomIn,
+  .animate-zoomOut,
+  .animate-shake,
+  .animate-wobble,
+  .animate-flash,
+  .animate-rubberBand {
+    animation: none;
+  }
+  
+  .transition-none,
+  .transition-all,
+  .transition-colors,
+  .transition-opacity,
+  .transition-shadow,
+  .transition-transform {
+    transition: none;
+  }
+}
+
